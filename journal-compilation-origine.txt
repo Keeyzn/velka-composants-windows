@@ -1,0 +1,2245 @@
+﻿2026-11-24T12:00:42.7335506Z Current runner version: '2.338.2'
+2026-11-24T12:00:42.7375988Z ##[group]Runner Image Provisioner
+2026-11-24T12:00:42.7376647Z Hosted Compute Agent
+2026-11-24T12:00:42.7377101Z Version: 20261111.635
+2026-11-24T12:00:42.7377517Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-24T12:00:42.7377974Z Build Date: 2026-11-11T01:49:01Z
+2026-11-24T12:00:42.7378447Z Worker ID: {814bbb50-79e4-4b98-8a4d-de86a272819a}
+2026-11-24T12:00:42.7378884Z Region: westus2
+2026-11-24T12:00:42.7379261Z Cloud: Azure
+2026-11-24T12:00:42.7379650Z ##[endgroup]
+2026-11-24T12:00:42.7380539Z ##[group]Operating System
+2026-11-24T12:00:42.7380968Z Ubuntu
+2026-11-24T12:00:42.7381340Z 26.04.1
+2026-11-24T12:00:42.7381659Z LTS
+2026-11-24T12:00:42.7382041Z ##[endgroup]
+2026-11-24T12:00:42.7382393Z ##[group]Runner Image
+2026-11-24T12:00:42.7382787Z Image: ubuntu-26.04
+2026-11-24T12:00:42.7383158Z Version: 20261116.202.1
+2026-11-24T12:00:42.7384065Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.202/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-24T12:00:42.7385433Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.202
+2026-11-24T12:00:42.7386040Z ##[endgroup]
+2026-11-24T12:00:42.7386915Z ##[group]GITHUB_TOKEN Permissions
+2026-11-24T12:00:42.7388351Z Actions: write
+2026-11-24T12:00:42.7388756Z Attestations: write
+2026-11-24T12:00:42.7389112Z Contents: write
+2026-11-24T12:00:42.7389510Z Metadata: read
+2026-11-24T12:00:42.7389905Z ##[endgroup]
+2026-11-24T12:00:42.7391579Z Secret source: Actions
+2026-11-24T12:00:42.7392399Z Cache mode: write
+2026-11-24T12:00:42.7392928Z Prepare workflow directory
+2026-11-24T12:00:42.7691867Z Prepare all required actions
+2026-11-24T12:00:42.7727265Z Getting action download info
+2026-11-24T12:00:43.1152649Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-24T12:00:43.1927152Z Download action repository 'actions/cache@v6.1.0' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-11-24T12:00:43.3101065Z Download action repository 'actions/github-script@v9' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-11-24T12:00:43.5149655Z Download action repository 'Chocobo1/setup-ccache-action@v1' (SHA:ccc034167d57f9a0f3248c21b633819fcf331757)
+2026-11-24T12:00:43.7720025Z Download action repository 'actions/download-artifact@v8' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-11-24T12:00:43.9858635Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-24T12:00:44.2128977Z Complete job name: Build MPV (64, true)
+2026-11-24T12:00:44.2661465Z ##[group]Checking docker version
+2026-11-24T12:00:44.2670879Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-11-24T12:00:44.3434525Z '1.54'
+2026-11-24T12:00:44.3450816Z Docker daemon API version: '1.54'
+2026-11-24T12:00:44.3451379Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-11-24T12:00:44.3621637Z '1.54'
+2026-11-24T12:00:44.3638683Z Docker client API version: '1.54'
+2026-11-24T12:00:44.3645035Z ##[endgroup]
+2026-11-24T12:00:44.3646648Z ##[group]Clean up resources from previous jobs
+2026-11-24T12:00:44.3651290Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=ed2f0a"
+2026-11-24T12:00:44.3822669Z ##[command]/usr/bin/docker network prune --force --filter "label=ed2f0a"
+2026-11-24T12:00:44.3966703Z ##[endgroup]
+2026-11-24T12:00:44.3967110Z ##[group]Create local container network
+2026-11-24T12:00:44.3974930Z ##[command]/usr/bin/docker network create --label ed2f0a github_network_78d91943d4c4409a964372c9dba30eb2
+2026-11-24T12:00:44.4447672Z 0b322029a1f20dc8d46de1c28cad6c2e2437a60a3efaf211ad76a7fe86654c00
+2026-11-24T12:00:44.4471751Z ##[endgroup]
+2026-11-24T12:00:44.4492069Z ##[group]Starting job container
+2026-11-24T12:00:44.4510596Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_3bc791f7-9ba5-44ff-bdf0-c4bdefc72dac login ghcr.io -u zhongfly --password-stdin
+2026-11-24T12:00:44.8286465Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_3bc791f7-9ba5-44ff-bdf0-c4bdefc72dac pull ghcr.io/archlinux/archlinux:base-devel
+2026-11-24T12:00:45.2724821Z base-devel: Pulling from archlinux/archlinux
+2026-11-24T12:00:45.6231663Z d59f633ff275: Pulling fs layer
+2026-11-24T12:00:45.6232751Z 28b64e1c930b: Pulling fs layer
+2026-11-24T12:00:45.9425374Z 28b64e1c930b: Download complete
+2026-11-24T12:00:54.5434057Z d59f633ff275: Download complete
+2026-11-24T12:00:59.0446392Z d59f633ff275: Pull complete
+2026-11-24T12:00:59.1227076Z 28b64e1c930b: Pull complete
+2026-11-24T12:00:59.1227877Z Digest: sha256:0d3b5653d0bd5dcd1785f9d95ebff52900f6f9be82f9c4ed1945f163c0d9d5b9
+2026-11-24T12:00:59.1228394Z Status: Downloaded newer image for ghcr.io/archlinux/archlinux:base-devel
+2026-11-24T12:00:59.1229687Z ghcr.io/archlinux/archlinux:base-devel
+2026-11-24T12:00:59.1316504Z ##[command]/usr/bin/docker create --name ffb1724e68d74890bf7a11f5c3df0763_ghcrioarchlinuxarchlinuxbasedevel_adf638 --label ed2f0a --workdir /__w/mpv-winbuild/mpv-winbuild --network github_network_78d91943d4c4409a964372c9dba30eb2  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" ghcr.io/archlinux/archlinux:base-devel "-f" "/dev/null"
+2026-11-24T12:01:05.2665225Z 4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3
+2026-11-24T12:01:05.2693060Z ##[command]/usr/bin/docker start 4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3
+2026-11-24T12:01:05.4358010Z 4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3
+2026-11-24T12:01:05.4381175Z ##[command]/usr/bin/docker ps --all --filter id=4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-11-24T12:01:05.4523759Z 4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 Up Less than a second
+2026-11-24T12:01:05.4548758Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3
+2026-11-24T12:01:05.4667640Z HOME=/github/home
+2026-11-24T12:01:05.4667918Z GITHUB_ACTIONS=true
+2026-11-24T12:01:05.4668055Z CI=true
+2026-11-24T12:01:05.4668758Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-11-24T12:01:05.4668996Z LANG=C.UTF-8
+2026-11-24T12:01:05.4691962Z ##[endgroup]
+2026-11-24T12:01:05.4700224Z ##[group]Waiting for all services to be ready
+2026-11-24T12:01:05.4701347Z ##[endgroup]
+2026-11-24T12:01:05.4845149Z ##[group]Run sudo echo -e "[multilib]\nInclude = /etc/pacman.d/mirrorlist" | sudo tee -a /etc/pacman.conf >/dev/null
+2026-11-24T12:01:05.4845716Z [36;1msudo echo -e "[multilib]\nInclude = /etc/pacman.d/mirrorlist" | sudo tee -a /etc/pacman.conf >/dev/null[0m
+2026-11-24T12:01:05.4846040Z [36;1msudo pacman-key --init[0m
+2026-11-24T12:01:05.4846223Z [36;1msudo pacman-key --populate archlinux[0m
+2026-11-24T12:01:05.4846413Z [36;1msudo pacman -Syu --noconfirm[0m
+2026-11-24T12:01:05.4846872Z [36;1msudo pacman -S --noconfirm --needed git ninja cmake meson clang lld libc++ unzip ragel yasm nasm gperf rst2pdf lib32-gcc-libs lib32-glib2 python-cairo curl wget mimalloc ccache python-pip 7zip shaderc[0m
+2026-11-24T12:01:05.4847367Z [36;1msudo python -m pip install --break-system-packages roman[0m
+2026-11-24T12:01:05.4847623Z [36;1mgit config --global user.name "github-actions[bot]"[0m
+2026-11-24T12:01:05.4847946Z [36;1mgit config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"[0m
+2026-11-24T12:01:05.4848225Z [36;1mgit config --global pull.rebase true[0m
+2026-11-24T12:01:05.4848419Z [36;1mgit config --global rebase.autoStash true[0m
+2026-11-24T12:01:05.4848841Z [36;1mgit config --global fetch.prune true[0m
+2026-11-24T12:01:05.4851551Z shell: sh -e {0}
+2026-11-24T12:01:05.4851799Z ##[endgroup]
+2026-11-24T12:01:05.6093164Z ==> Generating pacman master key. This may take some time.
+2026-11-24T12:01:05.6111759Z gpg: Generating pacman keyring master key...
+2026-11-24T12:01:05.8968842Z gpg: revocation certificate stored as '/etc/pacman.d/gnupg/openpgp-revocs.d/A946E441E54D650A5FAA9F399724D94C35F23FA7.rev'
+2026-11-24T12:01:05.8996202Z gpg: Done
+2026-11-24T12:01:05.8996482Z ==> Updating trust database...
+2026-11-24T12:01:05.9055465Z gpg: Note: third-party key signatures using the SHA1 algorithm are rejected
+2026-11-24T12:01:05.9055964Z gpg: (use option "--allow-weak-key-signatures" to override)
+2026-11-24T12:01:05.9263082Z gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+2026-11-24T12:01:05.9502718Z gpg: depth: 0  valid:   2  signed:   5  trust: 0-, 0q, 0n, 0m, 0f, 2u
+2026-11-24T12:01:05.9739987Z gpg: depth: 1  valid:   5  signed:  88  trust: 0-, 0q, 0n, 5m, 0f, 0u
+2026-11-24T12:01:05.9877727Z gpg: depth: 2  valid:  78  signed:  18  trust: 78-, 0q, 0n, 0m, 0f, 0u
+2026-11-24T12:01:05.9880074Z gpg: next trustdb check due at 2026-12-31
+2026-11-24T12:01:06.0215816Z ==> Appending keys from archlinux.gpg...
+2026-11-24T12:01:07.5713810Z ==> Locally signing trusted keys in keyring...
+2026-11-24T12:01:08.5297330Z   -> Locally signed 5 keys.
+2026-11-24T12:01:08.5315014Z ==> Importing owner trust values...
+2026-11-24T12:01:08.5370613Z ==> Updating trust database...
+2026-11-24T12:01:08.5409750Z gpg: Note: third-party key signatures using the SHA1 algorithm are rejected
+2026-11-24T12:01:08.5410358Z gpg: (use option "--allow-weak-key-signatures" to override)
+2026-11-24T12:01:08.5560295Z gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+2026-11-24T12:01:08.5793738Z gpg: depth: 0  valid:   2  signed:   5  trust: 0-, 0q, 0n, 0m, 0f, 2u
+2026-11-24T12:01:08.6033588Z gpg: depth: 1  valid:   5  signed:  88  trust: 0-, 0q, 0n, 5m, 0f, 0u
+2026-11-24T12:01:08.6162962Z gpg: depth: 2  valid:  78  signed:  18  trust: 78-, 0q, 0n, 0m, 0f, 0u
+2026-11-24T12:01:08.6164239Z gpg: next trustdb check due at 2026-12-31
+2026-11-24T12:01:08.6377736Z :: Synchronizing package databases...
+2026-11-24T12:01:09.1706728Z  core downloading...
+2026-11-24T12:01:09.1707096Z  extra downloading...
+2026-11-24T12:01:09.1707469Z  multilib downloading...
+2026-11-24T12:01:09.1708713Z :: Starting full system upgrade...
+2026-11-24T12:01:09.3087667Z resolving dependencies...
+2026-11-24T12:01:09.3100788Z looking for conflicting packages...
+2026-11-24T12:01:09.3122457Z 
+2026-11-24T12:01:09.3122694Z Package (2)      Old Version  New Version  Net Change  Download Size
+2026-11-24T12:01:09.3122933Z 
+2026-11-24T12:01:09.3123082Z core/gpgme       2.2.0-1      2.3.1-1        0.00 MiB       0.32 MiB
+2026-11-24T12:01:09.3123935Z core/libseccomp  2.6.0-1      2.6.2-1        0.00 MiB       0.10 MiB
+2026-11-24T12:01:09.3124169Z 
+2026-11-24T12:01:09.3124263Z Total Download Size:   0.42 MiB
+2026-11-24T12:01:09.3124622Z Total Installed Size:  1.08 MiB
+2026-11-24T12:01:09.3124846Z Net Upgrade Size:      0.00 MiB
+2026-11-24T12:01:09.3124989Z 
+2026-11-24T12:01:09.3127365Z :: Proceed with installation? [Y/n] 
+2026-11-24T12:01:09.3127670Z :: Retrieving packages...
+2026-11-24T12:01:09.3865302Z  gpgme-2.3.1-1-x86_64 downloading...
+2026-11-24T12:01:09.3865590Z  libseccomp-2.6.2-1-x86_64 downloading...
+2026-11-24T12:01:09.3865781Z checking keyring...
+2026-11-24T12:01:09.4278636Z checking package integrity...
+2026-11-24T12:01:09.4609918Z loading package files...
+2026-11-24T12:01:09.4618696Z checking for file conflicts...
+2026-11-24T12:01:09.4627762Z :: Running pre-transaction hooks...
+2026-11-24T12:01:09.4628422Z (1/1) Removing old entries from the info directory file...
+2026-11-24T12:01:09.5072017Z :: Processing package changes...
+2026-11-24T12:01:09.5072298Z upgrading gpgme...
+2026-11-24T12:01:09.5128701Z upgrading libseccomp...
+2026-11-24T12:01:09.5755864Z :: Running post-transaction hooks...
+2026-11-24T12:01:09.5756121Z (1/1) Arming ConditionNeedsUpdate...
+2026-11-24T12:01:09.8000513Z warning: curl-8.23.0-2 is up to date -- skipping
+2026-11-24T12:01:09.8000784Z resolving dependencies...
+2026-11-24T12:01:09.8032972Z looking for conflicting packages...
+2026-11-24T12:01:09.8066764Z 
+2026-11-24T12:01:09.8067187Z Package (101)                    New Version                 Net Change  Download Size
+2026-11-24T12:01:09.8067528Z 
+2026-11-24T12:01:09.8067683Z extra/aom                        3.15.3-1                      9.50 MiB       2.97 MiB
+2026-11-24T12:01:09.8068087Z extra/cairo                      1.18.6-1                      1.77 MiB       0.68 MiB
+2026-11-24T12:01:09.8068482Z extra/clang-libs                 23.1.5-1                    132.37 MiB      32.56 MiB
+2026-11-24T12:01:09.8068916Z extra/colm                       0.14.7-5                      3.91 MiB       0.72 MiB
+2026-11-24T12:01:09.8069311Z extra/compiler-rt                23.1.5-1                     56.19 MiB       3.93 MiB
+2026-11-24T12:01:09.8069711Z extra/cppdap                     1.58.0-3                      1.61 MiB       0.33 MiB
+2026-11-24T12:01:09.8070114Z extra/dav1d                      1.5.5-1                       1.85 MiB       0.66 MiB
+2026-11-24T12:01:09.8070483Z extra/fmt                        12.2.0-1                      0.74 MiB       0.20 MiB
+2026-11-24T12:01:09.8070874Z extra/fontconfig                 2:2.18.4-1                    1.34 MiB       0.40 MiB
+2026-11-24T12:01:09.8071267Z extra/freetype2                  2.15.0-1                      1.74 MiB       0.57 MiB
+2026-11-24T12:01:09.8071749Z extra/fribidi                    1.0.18-1                      0.26 MiB       0.07 MiB
+2026-11-24T12:01:09.8072156Z extra/glslang                    1:1.4.363.0-1                13.98 MiB       2.60 MiB
+2026-11-24T12:01:09.8072547Z extra/graphite                   1:1.3.15-1                    0.20 MiB       0.08 MiB
+2026-11-24T12:01:09.8072929Z extra/harfbuzz                   15.2.0-1                      5.71 MiB       1.55 MiB
+2026-11-24T12:01:09.8073342Z extra/hicolor-icon-theme         0.18-1                        0.05 MiB       0.01 MiB
+2026-11-24T12:01:09.8073741Z extra/hiredis                    1.4.1-1                       0.24 MiB       0.08 MiB
+2026-11-24T12:01:09.8074120Z extra/hwloc                      2.16.0-1                      1.71 MiB       0.57 MiB
+2026-11-24T12:01:09.8074666Z extra/jbigkit                    2.2-1                         0.17 MiB       0.05 MiB
+2026-11-24T12:01:09.8075047Z extra/jsoncpp                    1.9.8-1                       0.86 MiB       0.18 MiB
+2026-11-24T12:01:09.8075408Z extra/lcms2                      2.20-1                        0.70 MiB       0.23 MiB
+2026-11-24T12:01:09.8075795Z core/lib32-glibc                 2.44+r78+gfcfb867c58ab-1     19.01 MiB       3.62 MiB
+2026-11-24T12:01:09.8076627Z multilib/lib32-libffi            3.8.1-1                       0.04 MiB       0.02 MiB
+2026-11-24T12:01:09.8077060Z multilib/lib32-pcre2             10.49-1                       1.84 MiB       0.52 MiB
+2026-11-24T12:01:09.8077486Z multilib/lib32-util-linux        2.42.4-1                      1.11 MiB       0.42 MiB
+2026-11-24T12:01:09.8077928Z multilib/lib32-zlib              1.4-1                         0.10 MiB       0.05 MiB
+2026-11-24T12:01:09.8078318Z extra/libavif                    1.4.2-1                       0.87 MiB       0.31 MiB
+2026-11-24T12:01:09.8078684Z extra/libblake3                  1.8.7-1                       0.11 MiB       0.03 MiB
+2026-11-24T12:01:09.8079069Z extra/libc++abi                  23.1.5-1                      1.06 MiB       0.15 MiB
+2026-11-24T12:01:09.8079465Z extra/libdeflate                 1.26-1                        0.14 MiB       0.06 MiB
+2026-11-24T12:01:09.8079940Z core/libedit                     20260512_3.1-1                0.27 MiB       0.11 MiB
+2026-11-24T12:01:09.8080433Z extra/libimagequant              4.4.1-2                       0.60 MiB       0.26 MiB
+2026-11-24T12:01:09.8080887Z extra/libjpeg-turbo              3.2.1-1                       2.66 MiB       0.59 MiB
+2026-11-24T12:01:09.8081529Z extra/libpciaccess               0.19-1                        0.06 MiB       0.02 MiB
+2026-11-24T12:01:09.8081952Z extra/libpng                     1.6.59-1                      0.58 MiB       0.25 MiB
+2026-11-24T12:01:09.8082323Z extra/libraqm                    0.11.0-1                      0.20 MiB       0.04 MiB
+2026-11-24T12:01:09.8082715Z extra/libtiff                    4.7.2-2                       1.32 MiB       0.40 MiB
+2026-11-24T12:01:09.8083101Z extra/libuv                      1.53.0-1                      0.68 MiB       0.27 MiB
+2026-11-24T12:01:09.8083492Z extra/libwebp                    1.6.0-2                       1.04 MiB       0.32 MiB
+2026-11-24T12:01:09.8083883Z extra/libx11                     1.8.14-1                      9.84 MiB       2.02 MiB
+2026-11-24T12:01:09.8084280Z extra/libxau                     1.0.12-1                      0.02 MiB       0.01 MiB
+2026-11-24T12:01:09.8084834Z extra/libxcb                     1.17.0-1                      3.87 MiB       0.97 MiB
+2026-11-24T12:01:09.8085338Z extra/libxdmcp                   1.1.5-2                       0.13 MiB       0.03 MiB
+2026-11-24T12:01:09.8085737Z extra/libxext                    1.3.7-1                       0.30 MiB       0.10 MiB
+2026-11-24T12:01:09.8086130Z extra/libxrender                 0.9.13-1                      0.10 MiB       0.03 MiB
+2026-11-24T12:01:09.8086540Z extra/libyaml                    0.2.5-3                       0.18 MiB       0.06 MiB
+2026-11-24T12:01:09.8086945Z extra/libyuv                     r2921+644251f25-1             1.50 MiB       0.26 MiB
+2026-11-24T12:01:09.8087345Z extra/llvm                       23.1.5-1                     84.58 MiB      16.10 MiB
+2026-11-24T12:01:09.8087740Z extra/llvm-libs                  23.1.5-1                    164.89 MiB      41.45 MiB
+2026-11-24T12:01:09.8088128Z extra/llvm-lit                   23.1.5-1                      1.16 MiB       0.23 MiB
+2026-11-24T12:01:09.8088510Z core/lzo                         2.10-5                        0.38 MiB       0.09 MiB
+2026-11-24T12:01:09.8088906Z extra/onetbb                     2023.2.0-1                    2.14 MiB       0.43 MiB
+2026-11-24T12:01:09.8089332Z extra/openjpeg2                  2.5.4-1                      13.37 MiB       0.87 MiB
+2026-11-24T12:01:09.8089737Z extra/perl-error                 0.17031-1                     0.04 MiB       0.02 MiB
+2026-11-24T12:01:09.8090172Z extra/perl-mailtools             2.22-3                        0.10 MiB       0.06 MiB
+2026-11-24T12:01:09.8090591Z extra/perl-timedate              2.35-1                        0.15 MiB       0.06 MiB
+2026-11-24T12:01:09.8090991Z extra/pixman                     0.46.4-1                      0.74 MiB       0.28 MiB
+2026-11-24T12:01:09.8091604Z extra/python-attrs               26.1.0-1                      0.63 MiB       0.12 MiB
+2026-11-24T12:01:09.8092014Z extra/python-cffi                2.1.1-1                       1.40 MiB       0.29 MiB
+2026-11-24T12:01:09.8092466Z extra/python-charset-normalizer  3.5.1-1                       0.63 MiB       0.12 MiB
+2026-11-24T12:01:09.8092950Z extra/python-cryptography        50.0.2-2                      6.36 MiB       1.46 MiB
+2026-11-24T12:01:09.8093404Z extra/python-docutils            1:0.23-1                      6.55 MiB       0.99 MiB
+2026-11-24T12:01:09.8093842Z extra/python-filelock            4.0.10-1                      1.35 MiB       0.22 MiB
+2026-11-24T12:01:09.8094269Z extra/python-jinja               1:3.1.6-3                     2.04 MiB       0.32 MiB
+2026-11-24T12:01:09.8096303Z extra/python-markupsafe          3.0.4-1                       0.09 MiB       0.02 MiB
+2026-11-24T12:01:09.8096748Z extra/python-packaging           26.4-1                        1.70 MiB       0.27 MiB
+2026-11-24T12:01:09.8097193Z extra/python-pillow              13.0.0-1                      4.93 MiB       0.94 MiB
+2026-11-24T12:01:09.8097633Z extra/python-pycparser           3.12-1                        0.90 MiB       0.14 MiB
+2026-11-24T12:01:09.8099333Z extra/python-pygments            2.21.0-1                     15.59 MiB       2.45 MiB
+2026-11-24T12:01:09.8099776Z extra/python-reportlab           5.1.0-1                      11.95 MiB       2.71 MiB
+2026-11-24T12:01:09.8100226Z extra/python-tqdm                4.70.1-1                      0.64 MiB       0.13 MiB
+2026-11-24T12:01:09.8100685Z extra/python-wheel               0.48.0-1                      0.34 MiB       0.07 MiB
+2026-11-24T12:01:09.8101085Z extra/python-yaml                6.0.4-1                       0.99 MiB       0.21 MiB
+2026-11-24T12:01:09.8101457Z extra/rav1e                      0.8.1-3                       7.49 MiB       1.58 MiB
+2026-11-24T12:01:09.8101899Z extra/rhash                      1.4.6-1                       0.34 MiB       0.18 MiB
+2026-11-24T12:01:09.8102207Z extra/spirv-tools                1:1.4.363.0-1                 8.16 MiB       2.12 MiB
+2026-11-24T12:01:09.8102610Z extra/svt-av1                    4.3.0-1                       5.51 MiB       2.04 MiB
+2026-11-24T12:01:09.8102993Z extra/xcb-proto                  1.17.0-4                      1.03 MiB       0.13 MiB
+2026-11-24T12:01:09.8103259Z extra/xorgproto                  2026.1-1                      1.47 MiB       0.24 MiB
+2026-11-24T12:01:09.8103503Z extra/zlib-ng                    2.3.3-1                       0.28 MiB       0.11 MiB
+2026-11-24T12:01:09.8103742Z extra/7zip                       26.06-1                       6.45 MiB       1.98 MiB
+2026-11-24T12:01:09.8103996Z extra/ccache                     4.14.1-1                      2.16 MiB       0.68 MiB
+2026-11-24T12:01:09.8104314Z extra/clang                      23.1.5-1                    115.04 MiB      23.00 MiB
+2026-11-24T12:01:09.8104825Z extra/cmake                      4.5.1-1                     105.91 MiB      15.50 MiB
+2026-11-24T12:01:09.8105191Z extra/git                        2.56.1-1                     33.54 MiB       7.40 MiB
+2026-11-24T12:01:09.8105521Z extra/gperf                      3.3-2                         0.23 MiB       0.10 MiB
+2026-11-24T12:01:09.8105793Z core/lib32-gcc-libs              16.2.1+r23+gd564253eb6c8-1   44.98 MiB      10.82 MiB
+2026-11-24T12:01:09.8106116Z multilib/lib32-glib2             2.90.1-1                      3.81 MiB       1.23 MiB
+2026-11-24T12:01:09.8106388Z extra/libc++                     23.1.5-1                     16.51 MiB       1.59 MiB
+2026-11-24T12:01:09.8106703Z extra/lld                        23.1.5-1                      7.59 MiB       2.13 MiB
+2026-11-24T12:01:09.8107072Z extra/meson                      1.12.1-2                     16.88 MiB       2.52 MiB
+2026-11-24T12:01:09.8107462Z extra/mimalloc                   3.7.0-1                       0.34 MiB       0.13 MiB
+2026-11-24T12:01:09.8107961Z extra/nasm                       3.02-1                        5.35 MiB       1.28 MiB
+2026-11-24T12:01:09.8108306Z extra/ninja                      1.13.2-3                      0.41 MiB       0.17 MiB
+2026-11-24T12:01:09.8108681Z extra/python-cairo               1.29.2-1                      0.44 MiB       0.10 MiB
+2026-11-24T12:01:09.8109077Z extra/python-pip                 26.2.2-1                     16.69 MiB       2.75 MiB
+2026-11-24T12:01:09.8109425Z extra/ragel                      7.0.4-1                      12.73 MiB       1.06 MiB
+2026-11-24T12:01:09.8109807Z extra/rst2pdf                    0.105-1                       1.65 MiB       0.31 MiB
+2026-11-24T12:01:09.8110194Z extra/shaderc                    2026.4-1                      0.68 MiB       0.16 MiB
+2026-11-24T12:01:09.8110573Z extra/unzip                      6.0-23                        0.30 MiB       0.14 MiB
+2026-11-24T12:01:09.8113174Z extra/wget                       1.25.0-6                      5.70 MiB       0.69 MiB
+2026-11-24T12:01:09.8113664Z extra/yasm                       1.3.0-9                       3.73 MiB       0.70 MiB
+2026-11-24T12:01:09.8113904Z 
+2026-11-24T12:01:09.8113998Z Total Download Size:    210.23 MiB
+2026-11-24T12:01:09.8114382Z Total Installed Size:  1031.55 MiB
+2026-11-24T12:01:09.8114789Z 
+2026-11-24T12:01:09.8114996Z :: Proceed with installation? [Y/n] 
+2026-11-24T12:01:09.8115454Z :: Retrieving packages...
+2026-11-24T12:01:10.8105211Z  llvm-libs-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8105523Z  clang-libs-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8105696Z  clang-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8105853Z  llvm-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8106084Z  cmake-4.5.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8106405Z  lib32-gcc-libs-16.2.1+r23+gd564253eb6c8-1-x86_64 downloading...
+2026-11-24T12:01:10.8106712Z  git-2.56.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8106957Z  compiler-rt-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8107246Z  lib32-glibc-2.44+r78+gfcfb867c58ab-1-x86_64 downloading...
+2026-11-24T12:01:10.8107562Z  aom-3.15.3-1-x86_64 downloading...
+2026-11-24T12:01:10.8107791Z  python-pip-26.2.2-1-any downloading...
+2026-11-24T12:01:10.8108055Z  python-reportlab-5.1.0-1-any downloading...
+2026-11-24T12:01:10.8108322Z  glslang-1:1.4.363.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8108553Z  meson-1.12.1-2-any downloading...
+2026-11-24T12:01:10.8108785Z  python-pygments-2.21.0-1-any downloading...
+2026-11-24T12:01:10.8109017Z  lld-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8109242Z  spirv-tools-1:1.4.363.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8109483Z  svt-av1-4.3.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8109704Z  libx11-1.8.14-1-x86_64 downloading...
+2026-11-24T12:01:10.8109919Z  7zip-26.06-1-x86_64 downloading...
+2026-11-24T12:01:10.8110127Z  libc++-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8110345Z  rav1e-0.8.1-3-x86_64 downloading...
+2026-11-24T12:01:10.8110564Z  harfbuzz-15.2.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8110836Z  python-cryptography-50.0.2-2-x86_64 downloading...
+2026-11-24T12:01:10.8111110Z  nasm-3.02-1-x86_64 downloading...
+2026-11-24T12:01:10.8111345Z  lib32-glib2-2.90.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8111575Z  ragel-7.0.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8111743Z  python-docutils-1:0.23-1-any downloading...
+2026-11-24T12:01:10.8111906Z  libxcb-1.17.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8112069Z  python-pillow-13.0.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8112240Z  openjpeg2-2.5.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8112400Z  colm-0.14.7-5-x86_64 downloading...
+2026-11-24T12:01:10.8112548Z  yasm-1.3.0-9-x86_64 downloading...
+2026-11-24T12:01:10.8112696Z  wget-1.25.0-6-x86_64 downloading...
+2026-11-24T12:01:10.8112842Z  cairo-1.18.6-1-x86_64 downloading...
+2026-11-24T12:01:10.8112998Z  ccache-4.14.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8113149Z  dav1d-1.5.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8113310Z  libjpeg-turbo-3.2.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8113705Z  hwloc-2.16.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8113862Z  freetype2-2.15.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8114028Z  lib32-pcre2-10.49-1-x86_64 downloading...
+2026-11-24T12:01:10.8114191Z  onetbb-2023.2.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8114373Z  lib32-util-linux-2.42.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8114774Z  libtiff-4.7.2-2-x86_64 downloading...
+2026-11-24T12:01:10.8115026Z  fontconfig-2:2.18.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8115255Z  cppdap-1.58.0-3-x86_64 downloading...
+2026-11-24T12:01:10.8115467Z  libwebp-1.6.0-2-x86_64 downloading...
+2026-11-24T12:01:10.8115719Z  python-jinja-1:3.1.6-3-any downloading...
+2026-11-24T12:01:10.8115963Z  libavif-1.4.2-1-x86_64 downloading...
+2026-11-24T12:01:10.8116197Z  rst2pdf-0.105-1-any downloading...
+2026-11-24T12:01:10.8116440Z  python-cffi-2.1.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8116618Z  pixman-0.46.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8116774Z  libuv-1.53.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8116947Z  python-packaging-26.4-1-any downloading...
+2026-11-24T12:01:10.8117133Z  libimagequant-4.4.1-2-x86_64 downloading...
+2026-11-24T12:01:10.8117316Z  libyuv-r2921+644251f25-1-x86_64 downloading...
+2026-11-24T12:01:10.8117709Z  libpng-1.6.59-1-x86_64 downloading...
+2026-11-24T12:01:10.8117871Z  xorgproto-2026.1-1-any downloading...
+2026-11-24T12:01:10.8118030Z  llvm-lit-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8118185Z  lcms2-2.20-1-x86_64 downloading...
+2026-11-24T12:01:10.8118343Z  python-filelock-4.0.10-1-any downloading...
+2026-11-24T12:01:10.8118516Z  python-yaml-6.0.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8118685Z  fmt-12.2.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8118834Z  rhash-1.4.6-1-x86_64 downloading...
+2026-11-24T12:01:10.8118988Z  jsoncpp-1.9.8-1-x86_64 downloading...
+2026-11-24T12:01:10.8119142Z  ninja-1.13.2-3-x86_64 downloading...
+2026-11-24T12:01:10.8119294Z  shaderc-2026.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8119458Z  libc++abi-23.1.5-1-x86_64 downloading...
+2026-11-24T12:01:10.8119616Z  unzip-6.0-23-x86_64 downloading...
+2026-11-24T12:01:10.8119778Z  python-pycparser-3.12-1-any downloading...
+2026-11-24T12:01:10.8119949Z  python-tqdm-4.70.1-1-any downloading...
+2026-11-24T12:01:10.8120116Z  mimalloc-3.7.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8120285Z  xcb-proto-1.17.0-4-any downloading...
+2026-11-24T12:01:10.8120473Z  python-charset-normalizer-3.5.1-1-any downloading...
+2026-11-24T12:01:10.8120670Z  python-attrs-26.1.0-1-any downloading...
+2026-11-24T12:01:10.8120838Z  libedit-20260512_3.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8121005Z  zlib-ng-2.3.3-1-x86_64 downloading...
+2026-11-24T12:01:10.8121155Z  libxext-1.3.7-1-x86_64 downloading...
+2026-11-24T12:01:10.8121310Z  gperf-3.3-2-x86_64 downloading...
+2026-11-24T12:01:10.8121474Z  python-cairo-1.29.2-1-x86_64 downloading...
+2026-11-24T12:01:10.8121639Z  lzo-2.10-5-x86_64 downloading...
+2026-11-24T12:01:10.8121795Z  hiredis-1.4.1-1-x86_64 downloading...
+2026-11-24T12:01:10.8121968Z  graphite-1:1.3.15-1-x86_64 downloading...
+2026-11-24T12:01:10.8122138Z  python-wheel-0.48.0-1-any downloading...
+2026-11-24T12:01:10.8122301Z  fribidi-1.0.18-1-x86_64 downloading...
+2026-11-24T12:01:10.8122458Z  libdeflate-1.26-1-x86_64 downloading...
+2026-11-24T12:01:10.8122625Z  perl-timedate-2.35-1-any downloading...
+2026-11-24T12:01:10.8122795Z  perl-mailtools-2.22-3-any downloading...
+2026-11-24T12:01:10.8122954Z  libyaml-0.2.5-3-x86_64 downloading...
+2026-11-24T12:01:10.8123109Z  jbigkit-2.2-1-x86_64 downloading...
+2026-11-24T12:01:10.8123267Z  lib32-zlib-1.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8123424Z  libraqm-0.11.0-1-x86_64 downloading...
+2026-11-24T12:01:10.8123594Z  libxrender-0.9.13-1-x86_64 downloading...
+2026-11-24T12:01:10.8123757Z  libblake3-1.8.7-1-x86_64 downloading...
+2026-11-24T12:01:10.8123916Z  libxdmcp-1.1.5-2-x86_64 downloading...
+2026-11-24T12:01:10.8124089Z  python-markupsafe-3.0.4-1-x86_64 downloading...
+2026-11-24T12:01:10.8124277Z  libpciaccess-0.19-1-x86_64 downloading...
+2026-11-24T12:01:10.8124801Z  perl-error-0.17031-1-any downloading...
+2026-11-24T12:01:10.8124971Z  lib32-libffi-3.8.1-1-x86_64 downloading...
+2026-11-24T12:01:11.0147842Z  hicolor-icon-theme-0.18-1-any downloading...
+2026-11-24T12:01:11.0148247Z  libxau-1.0.12-1-x86_64 downloading...
+2026-11-24T12:01:11.0148407Z checking keyring...
+2026-11-24T12:01:11.2289268Z checking package integrity...
+2026-11-24T12:01:13.3307209Z loading package files...
+2026-11-24T12:01:13.4124145Z checking for file conflicts...
+2026-11-24T12:01:13.5396935Z :: Processing package changes...
+2026-11-24T12:01:13.5397303Z installing perl-error...
+2026-11-24T12:01:13.5405918Z installing perl-timedate...
+2026-11-24T12:01:13.5449269Z installing perl-mailtools...
+2026-11-24T12:01:13.5471670Z installing zlib-ng...
+2026-11-24T12:01:13.5491095Z installing git...
+2026-11-24T12:01:13.6757371Z Optional dependencies for git
+2026-11-24T12:01:13.6757751Z     git-zsh-completion: upstream zsh completion
+2026-11-24T12:01:13.6758061Z     tk: gitk and git gui
+2026-11-24T12:01:13.6758335Z     openssh: ssh transport and crypto
+2026-11-24T12:01:13.6758623Z     man: show help with `git command --help`
+2026-11-24T12:01:13.6758901Z     perl-libwww: git svn
+2026-11-24T12:01:13.6759453Z     perl-term-readkey: git svn and interactive.singlekey setting
+2026-11-24T12:01:13.6759796Z     perl-io-socket-ssl: git send-email TLS support
+2026-11-24T12:01:13.6760087Z     perl-authen-sasl: git send-email TLS support
+2026-11-24T12:01:13.6760361Z     perl-cgi: gitweb (web interface) support
+2026-11-24T12:01:13.6760641Z     python: git svn & git p4 [installed]
+2026-11-24T12:01:13.6760877Z     subversion: git svn
+2026-11-24T12:01:13.6761133Z     org.freedesktop.secrets: keyring credential helper
+2026-11-24T12:01:13.6761463Z     libsecret: libsecret credential helper [installed]
+2026-11-24T12:01:13.6761754Z     less: the default pager for git
+2026-11-24T12:01:13.6761991Z installing ninja...
+2026-11-24T12:01:13.6780637Z installing cppdap...
+2026-11-24T12:01:13.6822642Z installing hicolor-icon-theme...
+2026-11-24T12:01:13.7367990Z installing jsoncpp...
+2026-11-24T12:01:13.7396478Z Optional dependencies for jsoncpp
+2026-11-24T12:01:13.7396837Z     jsoncpp-doc: documentation
+2026-11-24T12:01:13.7397088Z installing libuv...
+2026-11-24T12:01:13.7421265Z installing rhash...
+2026-11-24T12:01:13.7441648Z installing cmake...
+2026-11-24T12:01:14.1946905Z Optional dependencies for cmake
+2026-11-24T12:01:14.1947328Z     make: for unix Makefile generator [installed]
+2026-11-24T12:01:14.1947638Z     ninja: for ninja generator [installed]
+2026-11-24T12:01:14.1947897Z     qt6-base: cmake-gui
+2026-11-24T12:01:14.1967284Z installing python-tqdm...
+2026-11-24T12:01:14.2049424Z Optional dependencies for python-tqdm
+2026-11-24T12:01:14.2049800Z     python-requests: telegram
+2026-11-24T12:01:14.2050052Z installing meson...
+2026-11-24T12:01:14.2964280Z installing libedit...
+2026-11-24T12:01:14.2979894Z installing llvm-libs...
+2026-11-24T12:01:14.5671257Z installing clang-libs...
+2026-11-24T12:01:14.8035362Z Optional dependencies for clang-libs
+2026-11-24T12:01:14.8035791Z     python: for the libclang Python bindings [installed]
+2026-11-24T12:01:14.8036106Z installing llvm-lit...
+2026-11-24T12:01:14.8149518Z installing llvm...
+2026-11-24T12:01:15.1338876Z installing compiler-rt...
+2026-11-24T12:01:15.2089430Z installing clang...
+2026-11-24T12:01:15.4953246Z Optional dependencies for clang
+2026-11-24T12:01:15.4953665Z     openmp: OpenMP support in clang with -fopenmp
+2026-11-24T12:01:15.4954019Z     python: for scan-view and git-clang-format [installed]
+2026-11-24T12:01:15.4954326Z installing lld...
+2026-11-24T12:01:15.5124113Z installing libc++abi...
+2026-11-24T12:01:15.5153342Z installing libc++...
+2026-11-24T12:01:15.6785148Z installing unzip...
+2026-11-24T12:01:15.6799692Z installing colm...
+2026-11-24T12:01:15.6918525Z installing ragel...
+2026-11-24T12:01:15.7077403Z installing yasm...
+2026-11-24T12:01:15.7168717Z installing nasm...
+2026-11-24T12:01:15.7244343Z installing gperf...
+2026-11-24T12:01:15.7255981Z installing python-docutils...
+2026-11-24T12:01:15.7819526Z Optional dependencies for python-docutils
+2026-11-24T12:01:15.7820010Z     python-myst-parser: to parse input in "Markdown" (CommonMark) format
+2026-11-24T12:01:15.7820568Z     python-pillow: for some image manipulation operations [pending]
+2026-11-24T12:01:15.7820971Z     python-pygments: for syntax highlighting of code directives and roles [pending]
+2026-11-24T12:01:15.7821258Z installing python-markupsafe...
+2026-11-24T12:01:15.7841791Z installing python-jinja...
+2026-11-24T12:01:15.7938734Z Optional dependencies for python-jinja
+2026-11-24T12:01:15.7939118Z     python-babel: for i18n support
+2026-11-24T12:01:15.7939447Z installing python-packaging...
+2026-11-24T12:01:15.8027846Z installing libpng...
+2026-11-24T12:01:15.8054119Z installing freetype2...
+2026-11-24T12:01:15.8135304Z Optional dependencies for freetype2
+2026-11-24T12:01:15.8135530Z     harfbuzz: Improved autohinting [pending]
+2026-11-24T12:01:15.8135720Z installing libjpeg-turbo...
+2026-11-24T12:01:15.8197400Z installing jbigkit...
+2026-11-24T12:01:15.8210360Z installing libdeflate...
+2026-11-24T12:01:15.8225779Z installing libwebp...
+2026-11-24T12:01:15.8271911Z Optional dependencies for libwebp
+2026-11-24T12:01:15.8272473Z     libwebp-utils: WebP conversion and inspection tools
+2026-11-24T12:01:15.8272682Z installing libtiff...
+2026-11-24T12:01:15.8323362Z Optional dependencies for libtiff
+2026-11-24T12:01:15.8323704Z     freeglut: for using tiffgt
+2026-11-24T12:01:15.8323950Z installing lcms2...
+2026-11-24T12:01:15.8349213Z installing aom...
+2026-11-24T12:01:15.8548155Z installing dav1d...
+2026-11-24T12:01:15.8598936Z Optional dependencies for dav1d
+2026-11-24T12:01:15.8599256Z     dav1d-doc: HTML documentation
+2026-11-24T12:01:15.8599517Z installing libyuv...
+2026-11-24T12:01:15.8644363Z installing rav1e...
+2026-11-24T12:01:15.8773104Z installing svt-av1...
+2026-11-24T12:01:15.8903969Z installing libavif...
+2026-11-24T12:01:15.8937002Z installing fribidi...
+2026-11-24T12:01:15.8962240Z installing graphite...
+2026-11-24T12:01:15.8980186Z Optional dependencies for graphite
+2026-11-24T12:01:15.8980525Z     graphite-docs: Documentation
+2026-11-24T12:01:15.8980774Z installing harfbuzz...
+2026-11-24T12:01:15.9131352Z Optional dependencies for harfbuzz
+2026-11-24T12:01:15.9131637Z     harfbuzz-utils: utilities
+2026-11-24T12:01:15.9131892Z installing libraqm...
+2026-11-24T12:01:15.9144183Z installing openjpeg2...
+2026-11-24T12:01:15.9285123Z installing libimagequant...
+2026-11-24T12:01:15.9308585Z installing xcb-proto...
+2026-11-24T12:01:15.9370938Z installing xorgproto...
+2026-11-24T12:01:15.9518034Z installing libxdmcp...
+2026-11-24T12:01:15.9528339Z installing libxau...
+2026-11-24T12:01:15.9537524Z installing libxcb...
+2026-11-24T12:01:15.9703655Z installing python-pillow...
+2026-11-24T12:01:16.0049025Z Optional dependencies for python-pillow
+2026-11-24T12:01:16.0049428Z     libwebp: for webp images [installed]
+2026-11-24T12:01:16.0049741Z     tk: for the ImageTK module
+2026-11-24T12:01:16.0050086Z     python-olefile: OLE2 file support
+2026-11-24T12:01:16.0050386Z     python-pyqt6: for the ImageQt module
+2026-11-24T12:01:16.0050703Z     python-defusedxml: for reading XMP tags
+2026-11-24T12:01:16.0051005Z installing python-pygments...
+2026-11-24T12:01:16.1216783Z installing python-charset-normalizer...
+2026-11-24T12:01:16.1269292Z installing python-reportlab...
+2026-11-24T12:01:16.1925510Z installing libyaml...
+2026-11-24T12:01:16.1937357Z installing python-yaml...
+2026-11-24T12:01:16.2006569Z installing rst2pdf...
+2026-11-24T12:01:16.2208238Z Optional dependencies for rst2pdf
+2026-11-24T12:01:16.2208623Z     plantuml: for UML diagram support
+2026-11-24T12:01:16.2208930Z     python-aafigure: for ASCII image support
+2026-11-24T12:01:16.2209216Z     python-pyphen: for hyphenation support
+2026-11-24T12:01:16.2209527Z     python-matplotlib: for math support
+2026-11-24T12:01:16.2209799Z     python-sphinx: for sphinx support
+2026-11-24T12:01:16.2210062Z     python-svglib: for SVG support
+2026-11-24T12:01:16.2210609Z installing lib32-glibc...
+2026-11-24T12:01:16.2735814Z installing lib32-gcc-libs...
+2026-11-24T12:01:16.3508126Z installing lib32-libffi...
+2026-11-24T12:01:16.3516279Z installing lib32-pcre2...
+2026-11-24T12:01:16.3562857Z installing lib32-util-linux...
+2026-11-24T12:01:16.3598918Z installing lib32-zlib...
+2026-11-24T12:01:16.3608670Z installing lib32-glib2...
+2026-11-24T12:01:16.3705140Z installing fontconfig...
+2026-11-24T12:01:16.4256478Z Creating fontconfig configuration...
+2026-11-24T12:01:16.4617864Z Rebuilding fontconfig cache...
+2026-11-24T12:01:16.4692833Z installing libx11...
+2026-11-24T12:01:16.4850246Z installing libxext...
+2026-11-24T12:01:16.4873774Z installing libxrender...
+2026-11-24T12:01:16.4883395Z installing lzo...
+2026-11-24T12:01:16.4905031Z installing pixman...
+2026-11-24T12:01:16.4928683Z installing cairo...
+2026-11-24T12:01:16.4990418Z installing python-cairo...
+2026-11-24T12:01:16.5011512Z installing wget...
+2026-11-24T12:01:16.5075285Z Optional dependencies for wget
+2026-11-24T12:01:16.5075669Z     ca-certificates: HTTPS downloads [installed]
+2026-11-24T12:01:16.5075971Z installing mimalloc...
+2026-11-24T12:01:16.5095366Z installing fmt...
+2026-11-24T12:01:16.5127822Z installing hiredis...
+2026-11-24T12:01:16.5150673Z installing libpciaccess...
+2026-11-24T12:01:16.5159575Z installing hwloc...
+2026-11-24T12:01:16.5237766Z Optional dependencies for hwloc
+2026-11-24T12:01:16.5238112Z     cairo: PDF, Postscript, and PNG export support [installed]
+2026-11-24T12:01:16.5238379Z     libxml2: full XML import/export support [installed]
+2026-11-24T12:01:16.5238566Z installing onetbb...
+2026-11-24T12:01:16.5408751Z Optional dependencies for onetbb
+2026-11-24T12:01:16.5409165Z     python: for Python module [installed]
+2026-11-24T12:01:16.5409444Z installing libblake3...
+2026-11-24T12:01:16.5419429Z installing ccache...
+2026-11-24T12:01:16.5465585Z installing python-attrs...
+2026-11-24T12:01:16.5533746Z installing python-pycparser...
+2026-11-24T12:01:16.5572842Z installing python-cffi...
+2026-11-24T12:01:16.5651565Z Optional dependencies for python-cffi
+2026-11-24T12:01:16.5652023Z     python-setuptools: "limited api" version checking in cffi.setuptools_ext
+2026-11-24T12:01:16.5652378Z installing python-cryptography...
+2026-11-24T12:01:16.6017342Z installing python-filelock...
+2026-11-24T12:01:16.6099541Z installing python-wheel...
+2026-11-24T12:01:16.6151671Z Optional dependencies for python-wheel
+2026-11-24T12:01:16.6151981Z     python-keyring: for wheel.signatures
+2026-11-24T12:01:16.6152216Z     python-xdg: for wheel.signatures
+2026-11-24T12:01:16.6152405Z     python-setuptools: for legacy bdist_wheel subcommand
+2026-11-24T12:01:16.6152601Z installing python-pip...
+2026-11-24T12:01:16.7640955Z installing 7zip...
+2026-11-24T12:01:16.7769216Z installing spirv-tools...
+2026-11-24T12:01:16.7945948Z installing glslang...
+2026-11-24T12:01:16.8192924Z installing shaderc...
+2026-11-24T12:01:18.8743701Z :: Running post-transaction hooks...
+2026-11-24T12:01:18.8744153Z (1/7) Configuring dynamic linker run-time bindings...
+2026-11-24T12:01:18.9367202Z (2/7) Creating 32bit iconv module configuration cache...
+2026-11-24T12:01:19.0006506Z (3/7) Creating system user accounts...
+2026-11-24T12:01:19.0693530Z Creating group 'git' with GID 969.
+2026-11-24T12:01:19.0694288Z Creating user 'git' (git daemon user) with UID 969 and GID 969.
+2026-11-24T12:01:19.0740910Z (4/7) Reloading system manager configuration...
+2026-11-24T12:01:19.1257600Z   Skipped: Current root is not booted.
+2026-11-24T12:01:19.1258070Z (5/7) Arming ConditionNeedsUpdate...
+2026-11-24T12:01:19.1727361Z (6/7) Updating fontconfig configuration...
+2026-11-24T12:01:19.2193130Z (7/7) Updating fontconfig cache...
+2026-11-24T12:01:19.6140107Z Collecting roman
+2026-11-24T12:01:19.6536542Z   Downloading roman-5.2-py3-none-any.whl.metadata (4.3 kB)
+2026-11-24T12:01:19.6651371Z Downloading roman-5.2-py3-none-any.whl (6.0 kB)
+2026-11-24T12:01:19.6892504Z Installing collected packages: roman
+2026-11-24T12:01:19.6957714Z Successfully installed roman-5.2
+2026-11-24T12:01:19.6966809Z WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-11-24T12:01:19.7891233Z ##[group]Run actions/checkout@v7
+2026-11-24T12:01:19.7891422Z with:
+2026-11-24T12:01:19.7891565Z   repository: zhongfly/mpv-winbuild
+2026-11-24T12:01:19.7893041Z   token: ***
+2026-11-24T12:01:19.7893167Z   ssh-strict: true
+2026-11-24T12:01:19.7893293Z   ssh-user: git
+2026-11-24T12:01:19.7893425Z   persist-credentials: true
+2026-11-24T12:01:19.7893567Z   clean: true
+2026-11-24T12:01:19.7893703Z   sparse-checkout-cone-mode: true
+2026-11-24T12:01:19.7893855Z   fetch-depth: 1
+2026-11-24T12:01:19.7893980Z   fetch-tags: false
+2026-11-24T12:01:19.7894108Z   show-progress: true
+2026-11-24T12:01:19.7894240Z   lfs: false
+2026-11-24T12:01:19.7894356Z   submodules: false
+2026-11-24T12:01:19.7894688Z   set-safe-directory: true
+2026-11-24T12:01:19.7894839Z   allow-unsafe-pr-checkout: false
+2026-11-24T12:01:19.7895021Z ##[endgroup]
+2026-11-24T12:01:19.7927883Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:20.0872943Z Syncing repository: zhongfly/mpv-winbuild
+2026-11-24T12:01:20.0874644Z ##[group]Getting Git version info
+2026-11-24T12:01:20.0874973Z Working directory is '/__w/mpv-winbuild/mpv-winbuild'
+2026-11-24T12:01:20.0875481Z [command]/usr/sbin/git version
+2026-11-24T12:01:20.0875715Z git version 2.56.1
+2026-11-24T12:01:20.0880542Z ##[endgroup]
+2026-11-24T12:01:20.0886624Z Copying '/github/home/.gitconfig' to '/__w/_temp/f7e11bf4-a20e-4abf-8e80-24c762ed22a5/.gitconfig'
+2026-11-24T12:01:20.0894089Z Temporarily overriding HOME='/__w/_temp/f7e11bf4-a20e-4abf-8e80-24c762ed22a5' before making global git config changes
+2026-11-24T12:01:20.0895167Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-24T12:01:20.0898140Z [command]/usr/sbin/git config --global --add safe.directory /__w/mpv-winbuild/mpv-winbuild
+2026-11-24T12:01:20.0942814Z Deleting the contents of '/__w/mpv-winbuild/mpv-winbuild'
+2026-11-24T12:01:20.0945774Z ##[group]Determining repository object format
+2026-11-24T12:01:20.0946971Z ##[endgroup]
+2026-11-24T12:01:20.0947488Z ##[group]Initializing the repository
+2026-11-24T12:01:20.0949998Z [command]/usr/sbin/git init /__w/mpv-winbuild/mpv-winbuild
+2026-11-24T12:01:20.1002252Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-24T12:01:20.1003518Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-24T12:01:20.1004179Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-24T12:01:20.1005588Z hint: call:
+2026-11-24T12:01:20.1005948Z hint:
+2026-11-24T12:01:20.1006349Z hint: 	git config --global init.defaultBranch <name>
+2026-11-24T12:01:20.1006853Z hint:
+2026-11-24T12:01:20.1007444Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-24T12:01:20.1008064Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-24T12:01:20.1008631Z hint:
+2026-11-24T12:01:20.1008949Z hint: 	git branch -m <name>
+2026-11-24T12:01:20.1009400Z hint:
+2026-11-24T12:01:20.1010111Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-24T12:01:20.1011015Z Initialized empty Git repository in /__w/mpv-winbuild/mpv-winbuild/.git/
+2026-11-24T12:01:20.1012490Z [command]/usr/sbin/git remote add origin https://github.com/zhongfly/mpv-winbuild
+2026-11-24T12:01:20.1056247Z ##[endgroup]
+2026-11-24T12:01:20.1056636Z ##[group]Disabling automatic garbage collection
+2026-11-24T12:01:20.1058564Z [command]/usr/sbin/git config --local gc.auto 0
+2026-11-24T12:01:20.1102109Z ##[endgroup]
+2026-11-24T12:01:20.1102490Z ##[group]Setting up auth
+2026-11-24T12:01:20.1105922Z Removing SSH command configuration
+2026-11-24T12:01:20.1108285Z [command]/usr/sbin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-24T12:01:20.1149385Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-24T12:01:20.1557717Z Removing HTTP extra header
+2026-11-24T12:01:20.1562429Z [command]/usr/sbin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-24T12:01:20.1601084Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-24T12:01:20.1960909Z Removing includeIf entries pointing to credentials config files
+2026-11-24T12:01:20.1965463Z [command]/usr/sbin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-24T12:01:20.2004959Z [command]/usr/sbin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-24T12:01:20.2377823Z [command]/usr/sbin/git config --file /__w/_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-24T12:01:20.2424781Z [command]/usr/sbin/git config --local includeIf.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git.path /__w/_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:01:20.2463551Z [command]/usr/sbin/git config --local includeIf.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git/worktrees/*.path /__w/_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:01:20.2503213Z [command]/usr/sbin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:01:20.2541402Z [command]/usr/sbin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:01:20.2577949Z ##[endgroup]
+2026-11-24T12:01:20.2578240Z ##[group]Fetching the repository
+2026-11-24T12:01:20.2583776Z [command]/usr/sbin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +49520b9987f0e6dc7cf0db83634e45c416bd58b6:refs/remotes/origin/main
+2026-11-24T12:01:20.5623300Z From https://github.com/zhongfly/mpv-winbuild
+2026-11-24T12:01:20.5623820Z  * [new ref]         49520b9987f0e6dc7cf0db83634e45c416bd58b6 -> origin/main
+2026-11-24T12:01:20.5630937Z [command]/usr/sbin/git branch --list --remote origin/main
+2026-11-24T12:01:20.5665369Z   origin/main
+2026-11-24T12:01:20.5671861Z [command]/usr/sbin/git rev-parse refs/remotes/origin/main
+2026-11-24T12:01:20.5703734Z 49520b9987f0e6dc7cf0db83634e45c416bd58b6
+2026-11-24T12:01:20.5711164Z ##[endgroup]
+2026-11-24T12:01:20.5711732Z ##[group]Determining the checkout info
+2026-11-24T12:01:20.5712116Z ##[endgroup]
+2026-11-24T12:01:20.5712397Z [command]/usr/sbin/git sparse-checkout disable
+2026-11-24T12:01:20.5760134Z [command]/usr/sbin/git config --local --unset-all extensions.worktreeConfig
+2026-11-24T12:01:20.5798095Z ##[group]Checking out the ref
+2026-11-24T12:01:20.5800937Z [command]/usr/sbin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-24T12:01:20.5861821Z Switched to a new branch 'main'
+2026-11-24T12:01:20.5863354Z branch 'main' set up to track 'origin/main'.
+2026-11-24T12:01:20.5910047Z ##[endgroup]
+2026-11-24T12:01:20.5912319Z [command]/usr/sbin/git log -1 --format=%H
+2026-11-24T12:01:20.5955255Z 49520b9987f0e6dc7cf0db83634e45c416bd58b6
+2026-11-24T12:01:20.6167426Z ##[group]Run actions/checkout@v7
+2026-11-24T12:01:20.6167613Z with:
+2026-11-24T12:01:20.6167764Z   repository: shinchiro/mpv-winbuild-cmake
+2026-11-24T12:01:20.6167948Z   path: mpv-winbuild-cmake
+2026-11-24T12:01:20.6168105Z   fetch-depth: 0
+2026-11-24T12:01:20.6169487Z   token: ***
+2026-11-24T12:01:20.6169619Z   ssh-strict: true
+2026-11-24T12:01:20.6169756Z   ssh-user: git
+2026-11-24T12:01:20.6169902Z   persist-credentials: true
+2026-11-24T12:01:20.6170057Z   clean: true
+2026-11-24T12:01:20.6170220Z   sparse-checkout-cone-mode: true
+2026-11-24T12:01:20.6170388Z   fetch-tags: false
+2026-11-24T12:01:20.6170525Z   show-progress: true
+2026-11-24T12:01:20.6170665Z   lfs: false
+2026-11-24T12:01:20.6170791Z   submodules: false
+2026-11-24T12:01:20.6170929Z   set-safe-directory: true
+2026-11-24T12:01:20.6171086Z   allow-unsafe-pr-checkout: false
+2026-11-24T12:01:20.6171258Z ##[endgroup]
+2026-11-24T12:01:20.6176446Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:20.7786375Z Syncing repository: shinchiro/mpv-winbuild-cmake
+2026-11-24T12:01:20.7786837Z ##[group]Getting Git version info
+2026-11-24T12:01:20.7787195Z Working directory is '/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake'
+2026-11-24T12:01:20.7825569Z [command]/usr/sbin/git version
+2026-11-24T12:01:20.7877952Z git version 2.56.1
+2026-11-24T12:01:20.7899564Z ##[endgroup]
+2026-11-24T12:01:20.7905975Z Copying '/github/home/.gitconfig' to '/__w/_temp/3dd23cf4-7fd0-4e6e-b3f7-c4b57cd33287/.gitconfig'
+2026-11-24T12:01:20.7914928Z Temporarily overriding HOME='/__w/_temp/3dd23cf4-7fd0-4e6e-b3f7-c4b57cd33287' before making global git config changes
+2026-11-24T12:01:20.7917687Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-24T12:01:20.7921287Z [command]/usr/sbin/git config --global --add safe.directory /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake
+2026-11-24T12:01:20.8007152Z ##[group]Determining repository object format
+2026-11-24T12:01:21.0877162Z ##[endgroup]
+2026-11-24T12:01:21.0877599Z ##[group]Initializing the repository
+2026-11-24T12:01:21.0878204Z [command]/usr/sbin/git init /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake
+2026-11-24T12:01:21.1038137Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-24T12:01:21.1038932Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-24T12:01:21.1039677Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-24T12:01:21.1040133Z hint: call:
+2026-11-24T12:01:21.1040328Z hint:
+2026-11-24T12:01:21.1040675Z hint: 	git config --global init.defaultBranch <name>
+2026-11-24T12:01:21.1040966Z hint:
+2026-11-24T12:01:21.1041334Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-24T12:01:21.1041828Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-24T12:01:21.1042212Z hint:
+2026-11-24T12:01:21.1042433Z hint: 	git branch -m <name>
+2026-11-24T12:01:21.1042668Z hint:
+2026-11-24T12:01:21.1042995Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-24T12:01:21.1043526Z Initialized empty Git repository in /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git/
+2026-11-24T12:01:21.1047078Z [command]/usr/sbin/git remote add origin https://github.com/shinchiro/mpv-winbuild-cmake
+2026-11-24T12:01:21.1105385Z ##[endgroup]
+2026-11-24T12:01:21.1105684Z ##[group]Disabling automatic garbage collection
+2026-11-24T12:01:21.1108823Z [command]/usr/sbin/git config --local gc.auto 0
+2026-11-24T12:01:21.1160723Z ##[endgroup]
+2026-11-24T12:01:21.1161115Z ##[group]Setting up auth
+2026-11-24T12:01:21.1161499Z Removing SSH command configuration
+2026-11-24T12:01:21.1167075Z [command]/usr/sbin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-24T12:01:21.1220781Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-24T12:01:21.1683123Z Removing HTTP extra header
+2026-11-24T12:01:21.1687558Z [command]/usr/sbin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-24T12:01:21.1741730Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-24T12:01:21.2169663Z Removing includeIf entries pointing to credentials config files
+2026-11-24T12:01:21.2174832Z [command]/usr/sbin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-24T12:01:21.2221139Z [command]/usr/sbin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-24T12:01:21.2643180Z [command]/usr/sbin/git config --file /__w/_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-24T12:01:21.2696451Z [command]/usr/sbin/git config --local includeIf.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git.path /__w/_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:01:21.2741637Z [command]/usr/sbin/git config --local includeIf.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git/worktrees/*.path /__w/_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:01:21.2785435Z [command]/usr/sbin/git config --local includeIf.gitdir:/github/workspace/mpv-winbuild-cmake/.git.path /github/runner_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:01:21.2827841Z [command]/usr/sbin/git config --local includeIf.gitdir:/github/workspace/mpv-winbuild-cmake/.git/worktrees/*.path /github/runner_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:01:21.2869360Z ##[endgroup]
+2026-11-24T12:01:21.2869660Z ##[group]Determining the default branch
+2026-11-24T12:01:21.2871915Z Retrieving the default branch name
+2026-11-24T12:01:21.6059621Z Default branch 'master'
+2026-11-24T12:01:21.6060180Z ##[endgroup]
+2026-11-24T12:01:21.6060451Z ##[group]Fetching the repository
+2026-11-24T12:01:21.6063422Z [command]/usr/sbin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-24T12:01:22.1895131Z From https://github.com/shinchiro/mpv-winbuild-cmake
+2026-11-24T12:01:22.1895504Z  * [new branch]      ffmpeg-release -> origin/ffmpeg-release
+2026-11-24T12:01:22.1895744Z  * [new branch]      master         -> origin/master
+2026-11-24T12:01:22.1895949Z  * [new tag]         20261003       -> 20261003
+2026-11-24T12:01:22.1896136Z  * [new tag]         20261004       -> 20261004
+2026-11-24T12:01:22.1896320Z  * [new tag]         20261005       -> 20261005
+2026-11-24T12:01:22.1896599Z  * [new tag]         20261006       -> 20261006
+2026-11-24T12:01:22.1896893Z  * [new tag]         20261007       -> 20261007
+2026-11-24T12:01:22.1897174Z  * [new tag]         20261008       -> 20261008
+2026-11-24T12:01:22.1897446Z  * [new tag]         20261009       -> 20261009
+2026-11-24T12:01:22.1897663Z  * [new tag]         20261010       -> 20261010
+2026-11-24T12:01:22.1897945Z  * [new tag]         20261011       -> 20261011
+2026-11-24T12:01:22.1898130Z  * [new tag]         20261012       -> 20261012
+2026-11-24T12:01:22.1898305Z  * [new tag]         20261013       -> 20261013
+2026-11-24T12:01:22.1898483Z  * [new tag]         20261014       -> 20261014
+2026-11-24T12:01:22.1898656Z  * [new tag]         20261015       -> 20261015
+2026-11-24T12:01:22.1898837Z  * [new tag]         20261016       -> 20261016
+2026-11-24T12:01:22.1899131Z  * [new tag]         20261017       -> 20261017
+2026-11-24T12:01:22.1899418Z  * [new tag]         20261018       -> 20261018
+2026-11-24T12:01:22.1899671Z  * [new tag]         20261019       -> 20261019
+2026-11-24T12:01:22.1900266Z  * [new tag]         20261020       -> 20261020
+2026-11-24T12:01:22.1900679Z  * [new tag]         20261021       -> 20261021
+2026-11-24T12:01:22.1900863Z  * [new tag]         20261101       -> 20261101
+2026-11-24T12:01:22.1901128Z  * [new tag]         20261102       -> 20261102
+2026-11-24T12:01:22.1901317Z  * [new tag]         20261103       -> 20261103
+2026-11-24T12:01:22.1901733Z  * [new tag]         20261104       -> 20261104
+2026-11-24T12:01:22.1902004Z  * [new tag]         20261105       -> 20261105
+2026-11-24T12:01:22.1902280Z  * [new tag]         20261106       -> 20261106
+2026-11-24T12:01:22.1902621Z  * [new tag]         20261107       -> 20261107
+2026-11-24T12:01:22.1902946Z  * [new tag]         20261108       -> 20261108
+2026-11-24T12:01:22.1903293Z  * [new tag]         20261109       -> 20261109
+2026-11-24T12:01:22.1903616Z  * [new tag]         20261110       -> 20261110
+2026-11-24T12:01:22.1903949Z  * [new tag]         20261111       -> 20261111
+2026-11-24T12:01:22.1905247Z ##[endgroup]
+2026-11-24T12:01:22.1905587Z ##[group]Determining the checkout info
+2026-11-24T12:01:22.1905841Z ##[endgroup]
+2026-11-24T12:01:22.1908402Z [command]/usr/sbin/git sparse-checkout disable
+2026-11-24T12:01:22.1964063Z [command]/usr/sbin/git config --local --unset-all extensions.worktreeConfig
+2026-11-24T12:01:22.2006300Z ##[group]Checking out the ref
+2026-11-24T12:01:22.2009326Z [command]/usr/sbin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-11-24T12:01:22.2130110Z Reset branch 'master'
+2026-11-24T12:01:22.2132112Z branch 'master' set up to track 'origin/master'.
+2026-11-24T12:01:22.2136988Z ##[endgroup]
+2026-11-24T12:01:22.2183761Z [command]/usr/sbin/git log -1 --format=%H
+2026-11-24T12:01:22.2222673Z 7e36e1eab5094a642c5a3c1771551f06b5ec3224
+2026-11-24T12:01:22.2414368Z ##[group]Run echo "sha=35efcf53d59470b3941e61a50c8a3133035a093d" >> $GITHUB_ENV
+2026-11-24T12:01:22.2415244Z [36;1mecho "sha=35efcf53d59470b3941e61a50c8a3133035a093d" >> $GITHUB_ENV[0m
+2026-11-24T12:01:22.2415521Z [36;1mecho "short_time=$(date "+%Y-%m-%d")" >> $GITHUB_ENV[0m
+2026-11-24T12:01:22.2415786Z [36;1mecho "cache_suffix=$(date "+%Y-%m-%d")-45389381112-1" >> $GITHUB_ENV[0m
+2026-11-24T12:01:22.2416078Z [36;1msed -i '/ccache_conf.in/d'  mpv-winbuild-cmake/CMakeLists.txt[0m
+2026-11-24T12:01:22.2416336Z [36;1msed -i '/ccache/d' mpv-winbuild-cmake/exec.in[0m
+2026-11-24T12:01:22.2416623Z shell: sh -e {0}
+2026-11-24T12:01:22.2416757Z ##[endgroup]
+2026-11-24T12:01:22.3025856Z ##[group]Run actions/cache/restore@v6.1.0
+2026-11-24T12:01:22.3026074Z with:
+2026-11-24T12:01:22.3026283Z   path: /home/runner/work/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64
+2026-11-24T12:01:22.3026568Z   key: toolchain-clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:01:22.3026785Z   restore-keys: toolchain-clang-build64-
+
+2026-11-24T12:01:22.3026959Z   lookup-only: true
+2026-11-24T12:01:22.3027101Z   enableCrossOsArchive: false
+2026-11-24T12:01:22.3027262Z   fail-on-cache-miss: false
+2026-11-24T12:01:22.3027406Z env:
+2026-11-24T12:01:22.3027548Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:01:22.3027725Z   short_time: 2026-11-24
+2026-11-24T12:01:22.3027873Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:22.3028033Z ##[endgroup]
+2026-11-24T12:01:22.3030638Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:22.7279270Z Cache not found for input keys: toolchain-clang-build64-2026-11-24-45389381112-1, toolchain-clang-build64-
+2026-11-24T12:01:22.7429306Z ##[group]Run actions/cache/restore@v6.1.0
+2026-11-24T12:01:22.7429494Z with:
+2026-11-24T12:01:22.7429695Z   path: /home/runner/work/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64
+2026-11-24T12:01:22.7429947Z   key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:01:22.7430130Z   restore-keys: clang-build64-
+
+2026-11-24T12:01:22.7430284Z   lookup-only: true
+2026-11-24T12:01:22.7430430Z   enableCrossOsArchive: false
+2026-11-24T12:01:22.7430587Z   fail-on-cache-miss: false
+2026-11-24T12:01:22.7430728Z env:
+2026-11-24T12:01:22.7430871Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:01:22.7431049Z   short_time: 2026-11-24
+2026-11-24T12:01:22.7431197Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:22.7431353Z ##[endgroup]
+2026-11-24T12:01:22.7433898Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:23.1666146Z Cache hit for restore-key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:23.1666551Z Lookup only - skipping download
+2026-11-24T12:01:23.1787122Z Cache found and can be restored from key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:23.1946995Z ##[group]Run actions/github-script@v9
+2026-11-24T12:01:23.1947187Z with:
+2026-11-24T12:01:23.1949699Z   script: let toolchain_restore_key="";
+let build_restore_key="clang-build64-2026-11-23-45211526734-1";
+let build_save_key="clang-build64-2026-11-24-45389381112-1";
+let key_suffix= "2026-11-24-45389381112-1"
+let restore_suffix= ""; // if only want to match primaryKey, set a value which make restore-keys can't hit
+
+// If toolchain cache exist, compare version of toolchain and build
+if (toolchain_restore_key) {
+  const toolchain_version = toolchain_restore_key.split("-build64-").at(-1);
+  core.exportVariable( `toolchain_version`, toolchain_version );
+
+  build_save_key += `(${toolchain_version})`;
+  // If build cache version is not same as toolchain or needclean=true, don't restore build cache.
+  // Else, don't restore toolchain cache and use build cache.
+  if ( !build_restore_key.includes(toolchain_version) || false ) {
+    build_restore_key="";
+    key_suffix=toolchain_version;  // only use same version cache as toolchain-version
+    restore_suffix="-only-use-primaryKey-";  // make restore-keys can't hit
+  } else {
+    toolchain_restore_key="";
+  }
+}
+core.exportVariable( `toolchain_restore_key`, toolchain_restore_key );
+core.exportVariable( `build_restore_key`, build_restore_key );
+core.exportVariable( `build_save_key`, build_save_key );
+core.exportVariable( `key_suffix`, key_suffix );
+core.exportVariable( `restore_suffix`, restore_suffix );
+
+2026-11-24T12:01:23.1953726Z   github-token: ***
+2026-11-24T12:01:23.1953863Z   debug: false
+2026-11-24T12:01:23.1954015Z   user-agent: actions/github-script
+2026-11-24T12:01:23.1954191Z   result-encoding: json
+2026-11-24T12:01:23.1954331Z   retries: 0
+2026-11-24T12:01:23.1954586Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-11-24T12:01:23.1954779Z env:
+2026-11-24T12:01:23.1954924Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:01:23.1955236Z   short_time: 2026-11-24
+2026-11-24T12:01:23.1955399Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:23.1955567Z ##[endgroup]
+2026-11-24T12:01:23.1961855Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:23.3784173Z ##[group]Run actions/cache/restore@v6.1.0
+2026-11-24T12:01:23.3784374Z with:
+2026-11-24T12:01:23.3784829Z   path: /home/runner/work/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/clang_root
+2026-11-24T12:01:23.3785131Z   key: 64-clang_root-2026-11-24-45389381112-1
+2026-11-24T12:01:23.3785379Z   restore-keys: 64-clang_root-
+
+2026-11-24T12:01:23.3785594Z   enableCrossOsArchive: false
+2026-11-24T12:01:23.3785822Z   fail-on-cache-miss: false
+2026-11-24T12:01:23.3786065Z   lookup-only: false
+2026-11-24T12:01:23.3786291Z env:
+2026-11-24T12:01:23.3786503Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:01:23.3786810Z   short_time: 2026-11-24
+2026-11-24T12:01:23.3787037Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:23.3787288Z   toolchain_restore_key: 
+2026-11-24T12:01:23.3787564Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:23.3787925Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:01:23.3788265Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:23.3788505Z   restore_suffix: 
+2026-11-24T12:01:23.3788701Z ##[endgroup]
+2026-11-24T12:01:23.3792548Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:23.8350502Z Cache hit for restore-key: 64-clang_root-2026-11-23-45211526734-1
+2026-11-24T12:01:25.1411120Z Received 8388608 of 44160292 (19.0%), 8.0 MBs/sec
+2026-11-24T12:01:25.4089231Z Received 44160292 of 44160292 (100.0%), 33.2 MBs/sec
+2026-11-24T12:01:25.4090384Z Cache Size: ~42 MB (44160292 B)
+2026-11-24T12:01:25.4118617Z [command]/usr/sbin/tar -xf /__w/_temp/40118984-848c-46d7-a90d-a4860b132cd5/cache.tzst -P -C /__w/mpv-winbuild/mpv-winbuild --use-compress-program unzstd
+2026-11-24T12:01:25.5610650Z Cache restored successfully
+2026-11-24T12:01:25.5690477Z Cache restored from key: 64-clang_root-2026-11-23-45211526734-1
+2026-11-24T12:01:25.5874380Z ##[group]Run actions/cache/restore@v6.1.0
+2026-11-24T12:01:25.5875011Z with:
+2026-11-24T12:01:25.5875225Z   path: /home/runner/work/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup
+2026-11-24T12:01:25.5875474Z   key: rust-2026-11-24-45389381112-1
+2026-11-24T12:01:25.5875631Z   restore-keys: rust-
+
+2026-11-24T12:01:25.5875781Z   enableCrossOsArchive: false
+2026-11-24T12:01:25.5875935Z   fail-on-cache-miss: false
+2026-11-24T12:01:25.5876083Z   lookup-only: false
+2026-11-24T12:01:25.5876219Z env:
+2026-11-24T12:01:25.5876374Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:01:25.5876555Z   short_time: 2026-11-24
+2026-11-24T12:01:25.5876701Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:25.5877024Z   toolchain_restore_key: 
+2026-11-24T12:01:25.5877209Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:25.5877432Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:01:25.5877654Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:25.5877810Z   restore_suffix: 
+2026-11-24T12:01:25.5877936Z ##[endgroup]
+2026-11-24T12:01:25.5880439Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:26.0026206Z Cache hit for restore-key: rust-2026-11-23-45211526734-1
+2026-11-24T12:01:27.2781251Z Received 20971520 of 437751125 (4.8%), 20.0 MBs/sec
+2026-11-24T12:01:28.2792609Z Received 134217728 of 437751125 (30.7%), 64.0 MBs/sec
+2026-11-24T12:01:29.2802872Z Received 272629760 of 437751125 (62.3%), 86.6 MBs/sec
+2026-11-24T12:01:30.2819143Z Received 423624704 of 437751125 (96.8%), 100.9 MBs/sec
+2026-11-24T12:01:30.3859106Z Received 437751125 of 437751125 (100.0%), 101.6 MBs/sec
+2026-11-24T12:01:30.3887037Z Cache Size: ~417 MB (437751125 B)
+2026-11-24T12:01:30.3937472Z [command]/usr/sbin/tar -xf /__w/_temp/3fbb5d4f-375b-460a-9556-b49fa25c0b2c/cache.tzst -P -C /__w/mpv-winbuild/mpv-winbuild --use-compress-program unzstd
+2026-11-24T12:01:33.6068809Z Cache restored successfully
+2026-11-24T12:01:33.6318893Z Cache restored from key: rust-2026-11-23-45211526734-1
+2026-11-24T12:01:33.6575053Z ##[group]Run actions/cache/restore@v6.1.0
+2026-11-24T12:01:33.6575272Z with:
+2026-11-24T12:01:33.6575496Z   path: /home/runner/work/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/src_packages
+2026-11-24T12:01:33.6575765Z   key: source-2026-11-24-45389381112-1
+2026-11-24T12:01:33.6575944Z   restore-keys: source-
+
+2026-11-24T12:01:33.6576112Z   enableCrossOsArchive: false
+2026-11-24T12:01:33.6576279Z   fail-on-cache-miss: false
+2026-11-24T12:01:33.6576438Z   lookup-only: false
+2026-11-24T12:01:33.6576580Z env:
+2026-11-24T12:01:33.6576733Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:01:33.6576935Z   short_time: 2026-11-24
+2026-11-24T12:01:33.6577097Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:33.6577276Z   toolchain_restore_key: 
+2026-11-24T12:01:33.6577479Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:33.6577714Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:01:33.6577958Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:33.6578115Z   restore_suffix: 
+2026-11-24T12:01:33.6578254Z ##[endgroup]
+2026-11-24T12:01:33.6581022Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:34.0998762Z Cache hit for restore-key: source-2026-11-23-45211526734-1
+2026-11-24T12:01:35.3818538Z Received 29360128 of 1170938555 (2.5%), 28.0 MBs/sec
+2026-11-24T12:01:36.3826888Z Received 171966464 of 1170938555 (14.7%), 81.9 MBs/sec
+2026-11-24T12:01:37.3826175Z Received 306184192 of 1170938555 (26.1%), 97.3 MBs/sec
+2026-11-24T12:01:38.3824104Z Received 436207616 of 1170938555 (37.3%), 103.9 MBs/sec
+2026-11-24T12:01:39.3819606Z Received 536870912 of 1170938555 (45.8%), 102.4 MBs/sec
+2026-11-24T12:01:40.3826392Z Received 692060160 of 1170938555 (59.1%), 110.0 MBs/sec
+2026-11-24T12:01:41.3830657Z Received 809500672 of 1170938555 (69.1%), 110.3 MBs/sec
+2026-11-24T12:01:42.3835000Z Received 960495616 of 1170938555 (82.0%), 114.5 MBs/sec
+2026-11-24T12:01:43.3838941Z Received 1069547520 of 1170938555 (91.3%), 113.3 MBs/sec
+2026-11-24T12:01:44.3132282Z Received 1170938555 of 1170938555 (100.0%), 112.4 MBs/sec
+2026-11-24T12:01:44.3132587Z Cache Size: ~1117 MB (1170938555 B)
+2026-11-24T12:01:44.3231347Z [command]/usr/sbin/tar -xf /__w/_temp/7150d0c0-f131-4daa-ad89-6d580fdcb220/cache.tzst -P -C /__w/mpv-winbuild/mpv-winbuild --use-compress-program unzstd
+2026-11-24T12:01:51.9510783Z Cache restored successfully
+2026-11-24T12:01:52.0113022Z Cache restored from key: source-2026-11-23-45211526734-1
+2026-11-24T12:01:52.0481559Z ##[group]Run actions/cache/restore@v6.1.0
+2026-11-24T12:01:52.0481779Z with:
+2026-11-24T12:01:52.0482014Z   path: /home/runner/work/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64
+2026-11-24T12:01:52.0482295Z   key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:52.0482504Z   enableCrossOsArchive: false
+2026-11-24T12:01:52.0482688Z   fail-on-cache-miss: false
+2026-11-24T12:01:52.0482862Z   lookup-only: false
+2026-11-24T12:01:52.0483012Z env:
+2026-11-24T12:01:52.0483174Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:01:52.0483378Z   short_time: 2026-11-24
+2026-11-24T12:01:52.0483552Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:52.0483740Z   toolchain_restore_key: 
+2026-11-24T12:01:52.0483946Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:52.0484208Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:01:52.0484587Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:01:52.0484867Z   restore_suffix: 
+2026-11-24T12:01:52.0485027Z ##[endgroup]
+2026-11-24T12:01:52.0488032Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:01:52.4969628Z Cache hit for: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:01:53.8052191Z Received 4194304 of 1560935892 (0.3%), 4.0 MBs/sec
+2026-11-24T12:01:54.8055149Z Received 134217728 of 1560935892 (8.6%), 64.0 MBs/sec
+2026-11-24T12:01:55.8054031Z Received 281018368 of 1560935892 (18.0%), 89.3 MBs/sec
+2026-11-24T12:01:56.8096886Z Received 452984832 of 1560935892 (29.0%), 107.9 MBs/sec
+2026-11-24T12:01:57.8070453Z Received 612368384 of 1560935892 (39.2%), 116.8 MBs/sec
+2026-11-24T12:01:58.8108658Z Received 767557632 of 1560935892 (49.2%), 121.9 MBs/sec
+2026-11-24T12:01:59.8088536Z Received 926941184 of 1560935892 (59.4%), 126.2 MBs/sec
+2026-11-24T12:02:00.8094366Z Received 1073741824 of 1560935892 (68.8%), 127.9 MBs/sec
+2026-11-24T12:02:01.8100246Z Received 1237319680 of 1560935892 (79.3%), 131.0 MBs/sec
+2026-11-24T12:02:02.8102991Z Received 1413480448 of 1560935892 (90.6%), 134.7 MBs/sec
+2026-11-24T12:02:03.8312828Z Received 1560935892 of 1560935892 (100.0%), 135.0 MBs/sec
+2026-11-24T12:02:03.8313553Z Cache Size: ~1489 MB (1560935892 B)
+2026-11-24T12:02:03.8368179Z [command]/usr/sbin/tar -xf /__w/_temp/826bf113-4301-488c-b5a7-7e2da5e2ab8f/cache.tzst -P -C /__w/mpv-winbuild/mpv-winbuild --use-compress-program unzstd
+2026-11-24T12:02:22.6699875Z Cache restored successfully
+2026-11-24T12:02:22.7394288Z Cache restored from key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:02:22.8857763Z ##[group]Run Chocobo1/setup-ccache-action@v1
+2026-11-24T12:02:22.8857966Z with:
+2026-11-24T12:02:22.8858115Z   update_packager_index: false
+2026-11-24T12:02:22.8858283Z   install_ccache: false
+2026-11-24T12:02:22.8858436Z   restore_cache: true
+2026-11-24T12:02:22.8858579Z   store_cache: false
+2026-11-24T12:02:22.8858735Z   override_cache_key: ccache-build64-clang
+2026-11-24T12:02:22.8859119Z   ccache_options: cache_dir=/home/runner/work/mpv-winbuild/mpv-winbuild/.ccache
+max_size=500M
+sloppiness=locale,time_macros
+compiler_check=none
+
+2026-11-24T12:02:22.8859486Z   prepend_symlinks_to_path: true
+2026-11-24T12:02:22.8860783Z   api_token: ***
+2026-11-24T12:02:22.8860926Z   remove_stale_cache: true
+2026-11-24T12:02:22.8861079Z env:
+2026-11-24T12:02:22.8861230Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:02:22.8861413Z   short_time: 2026-11-24
+2026-11-24T12:02:22.8861566Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:02:22.8861737Z   toolchain_restore_key: 
+2026-11-24T12:02:22.8861980Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:02:22.8862214Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:02:22.8862404Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:02:22.8862573Z   restore_suffix: 
+2026-11-24T12:02:22.8862710Z ##[endgroup]
+2026-11-24T12:02:22.8867093Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:02:23.0701674Z Skip update packager index...
+2026-11-24T12:02:23.0702042Z Skip install ccache...
+2026-11-24T12:02:23.0702899Z ##[group]Check ccache availability
+2026-11-24T12:02:23.0774286Z Found ccache at: "/usr/sbin/ccache"
+2026-11-24T12:02:23.0775228Z [command]/usr/sbin/ccache --version
+2026-11-24T12:02:23.0863058Z ccache version 4.14.1
+2026-11-24T12:02:23.0863497Z Features: avx2 crsh-storage file-storage http-storage redis+unix-storage redis-storage remote-storage
+2026-11-24T12:02:23.0863737Z 
+2026-11-24T12:02:23.0863860Z Copyright (C) 2002-2007 Andrew Tridgell
+2026-11-24T12:02:23.0864080Z Copyright (C) 2009-2026 Joel Rosdahl and other contributors
+2026-11-24T12:02:23.0864238Z 
+2026-11-24T12:02:23.0864622Z See <https://ccache.dev/credits.html> for a complete list of contributors.
+2026-11-24T12:02:23.0864804Z 
+2026-11-24T12:02:23.0864937Z This program is free software; you can redistribute it and/or modify it under
+2026-11-24T12:02:23.0865253Z the terms of the GNU General Public License as published by the Free Software
+2026-11-24T12:02:23.0865546Z Foundation; either version 3 of the License, or (at your option) any later
+2026-11-24T12:02:23.0865773Z version.
+2026-11-24T12:02:23.0901993Z ##[endgroup]
+2026-11-24T12:02:23.0902604Z ##[group]Restore cache
+2026-11-24T12:02:23.0924506Z Retrieving cache with `primaryKey`: "ccache-build64-clang", `restoreKeys`: "ccache-build64-clang", `paths`: "/home/runner/work/mpv-winbuild/mpv-winbuild/.ccache"
+2026-11-24T12:02:23.3240465Z Cache hit for restore-key: ccache-build64-clang_1795451456285
+2026-11-24T12:02:24.6262362Z Received 12582912 of 479610796 (2.6%), 12.0 MBs/sec
+2026-11-24T12:02:25.6332425Z Received 138412032 of 479610796 (28.9%), 65.8 MBs/sec
+2026-11-24T12:02:26.6318652Z Received 268435456 of 479610796 (56.0%), 85.2 MBs/sec
+2026-11-24T12:02:27.6333131Z Received 402653184 of 479610796 (84.0%), 95.8 MBs/sec
+2026-11-24T12:02:28.2991589Z Received 479610796 of 479610796 (100.0%), 97.9 MBs/sec
+2026-11-24T12:02:28.2992461Z Cache Size: ~457 MB (479610796 B)
+2026-11-24T12:02:28.3066344Z [command]/usr/sbin/tar -xf /__w/_temp/9b747460-5d3f-49c0-a589-f226096d160e/cache.tzst -P -C /__w/mpv-winbuild/mpv-winbuild --use-compress-program unzstd
+2026-11-24T12:02:29.3719165Z Cache restored successfully
+2026-11-24T12:02:29.4005787Z Cache found at: "ccache-build64-clang_1795451456285"
+2026-11-24T12:02:29.4018508Z ##[endgroup]
+2026-11-24T12:02:29.4025725Z ##[group]Set output variable: cache_hit="true"
+2026-11-24T12:02:29.4026281Z ##[endgroup]
+2026-11-24T12:02:29.4027162Z ##[group]Configure ccache
+2026-11-24T12:02:29.4863844Z [command]/usr/sbin/ccache --set-config cache_dir=/home/runner/work/mpv-winbuild/mpv-winbuild/.ccache
+2026-11-24T12:02:29.4864539Z [command]/usr/sbin/ccache --set-config max_size=500M
+2026-11-24T12:02:29.6065481Z [command]/usr/sbin/ccache --set-config sloppiness=locale,time_macros
+2026-11-24T12:02:29.7259068Z [command]/usr/sbin/ccache --set-config compiler_check=none
+2026-11-24T12:02:29.8362749Z [command]/usr/sbin/ccache -p
+2026-11-24T12:02:29.8497186Z (default) absolute_paths_in_stderr = false
+2026-11-24T12:02:29.8497509Z (default) base_dir = 
+2026-11-24T12:02:29.8497953Z (/github/home/.config/ccache/ccache.conf) cache_dir = /home/runner/work/mpv-winbuild/mpv-winbuild/.ccache
+2026-11-24T12:02:29.8498456Z (default) ceiling_dirs = /github/home
+2026-11-24T12:02:29.8498767Z (default) ceiling_markers = .git
+2026-11-24T12:02:29.8499043Z (default) compiler = 
+2026-11-24T12:02:29.8499363Z (/github/home/.config/ccache/ccache.conf) compiler_check = none
+2026-11-24T12:02:29.8499758Z (default) compiler_type = auto
+2026-11-24T12:02:29.8500054Z (default) compression = true
+2026-11-24T12:02:29.8500333Z (default) compression_level = 0
+2026-11-24T12:02:29.8500593Z (default) debug = false
+2026-11-24T12:02:29.8500846Z (default) debug_dir = 
+2026-11-24T12:02:29.8501084Z (default) debug_level = 2
+2026-11-24T12:02:29.8501339Z (default) depend_mode = false
+2026-11-24T12:02:29.8501606Z (default) direct_mode = true
+2026-11-24T12:02:29.8502117Z (default) disable = false
+2026-11-24T12:02:29.8502373Z (default) extra_files_to_hash = 
+2026-11-24T12:02:29.8502643Z (default) file_clone = false
+2026-11-24T12:02:29.8502898Z (default) hard_link = false
+2026-11-24T12:02:29.8503146Z (default) hash_dir = true
+2026-11-24T12:02:29.8503408Z (default) ignore_headers_in_manifest = 
+2026-11-24T12:02:29.8503695Z (default) ignore_options = 
+2026-11-24T12:02:29.8503966Z (default) inode_cache = true
+2026-11-24T12:02:29.8504213Z (default) keep_comments_cpp = false
+2026-11-24T12:02:29.8504538Z (default) libexec_dirs = /usr/libexec
+2026-11-24T12:02:29.8504794Z (default) log_file = 
+2026-11-24T12:02:29.8505023Z (default) max_files = 0
+2026-11-24T12:02:29.8505337Z (/github/home/.config/ccache/ccache.conf) max_size = 500.0 MB
+2026-11-24T12:02:29.8505712Z (default) msvc_dep_prefix = Note: including file:
+2026-11-24T12:02:29.8506021Z (default) msvc_utf8 = true
+2026-11-24T12:02:29.8506264Z (default) namespace = 
+2026-11-24T12:02:29.8506499Z (default) path = 
+2026-11-24T12:02:29.8506780Z (default) pch_external_checksum = false
+2026-11-24T12:02:29.8507075Z (default) prefix_command = 
+2026-11-24T12:02:29.8507334Z (default) prefix_command_cpp = 
+2026-11-24T12:02:29.8507610Z (default) read_only = false
+2026-11-24T12:02:29.8507871Z (default) read_only_direct = false
+2026-11-24T12:02:29.8508155Z (default) recache = false
+2026-11-24T12:02:29.8508414Z (default) remote_only = false
+2026-11-24T12:02:29.8508671Z (default) remote_storage = 
+2026-11-24T12:02:29.8508924Z (default) reshare = false
+2026-11-24T12:02:29.8509196Z (default) response_file_format = auto
+2026-11-24T12:02:29.8509484Z (default) safe_dirs = 
+2026-11-24T12:02:29.8509845Z (/github/home/.config/ccache/ccache.conf) sloppiness = locale, time_macros
+2026-11-24T12:02:29.8510230Z (default) stats = true
+2026-11-24T12:02:29.8510460Z (default) stats_log = 
+2026-11-24T12:02:29.8510817Z (default) temporary_dir = /home/runner/work/mpv-winbuild/mpv-winbuild/.ccache/tmp
+2026-11-24T12:02:29.8511200Z (default) umask = 
+2026-11-24T12:02:29.8511741Z ##[endgroup]
+2026-11-24T12:02:29.8512149Z ##[group]Clear ccache statistics
+2026-11-24T12:02:29.8512432Z [command]/usr/sbin/ccache --zero-stats
+2026-11-24T12:02:31.4605779Z Statistics zeroed
+2026-11-24T12:02:31.4608803Z ##[endgroup]
+2026-11-24T12:02:31.4612583Z ##[group]Prepend ccache symlinks path to $PATH
+2026-11-24T12:02:31.4613564Z ccache symlinks path: "/usr/lib/ccache"
+2026-11-24T12:02:31.4615606Z PATH=/usr/lib/ccache:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-11-24T12:02:31.4616206Z ##[endgroup]
+2026-11-24T12:02:31.4620075Z ##[group]Create environment variables
+2026-11-24T12:02:31.4620399Z ${{ env.ccache_symlinks_path }} = /usr/lib/ccache
+2026-11-24T12:02:31.4620694Z ##[endgroup]
+2026-11-24T12:02:31.4998549Z ##[group]Run chmod +x build.sh
+2026-11-24T12:02:31.4998796Z [36;1mchmod +x build.sh[0m
+2026-11-24T12:02:31.4998977Z [36;1mcd mpv-winbuild-cmake[0m
+2026-11-24T12:02:31.4999189Z [36;1mif [[ "$(ls -A ../patch/*.patch)" ]]; then[0m
+2026-11-24T12:02:31.4999437Z [36;1m  for patch in ../patch/*.patch ; do[0m
+2026-11-24T12:02:31.4999664Z [36;1m    git am --3way "$patch" || git am --abort[0m
+2026-11-24T12:02:31.4999863Z [36;1m  done[0m
+2026-11-24T12:02:31.5000011Z [36;1mfi[0m
+2026-11-24T12:02:31.5000162Z [36;1mif [ "true" = "true" ]; then[0m
+2026-11-24T12:02:31.5000389Z [36;1m  git am --3way ../compile-lgpl-libmpv.patch[0m
+2026-11-24T12:02:31.5000591Z [36;1mfi[0m
+2026-11-24T12:02:31.5000767Z [36;1mbash ../build.sh -t '64' -c 'clang' -s "true"[0m
+2026-11-24T12:02:31.5002591Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-11-24T12:02:31.5002801Z env:
+2026-11-24T12:02:31.5002969Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:02:31.5003216Z   short_time: 2026-11-24
+2026-11-24T12:02:31.5003395Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:02:31.5003591Z   toolchain_restore_key: 
+2026-11-24T12:02:31.5003805Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:02:31.5004062Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:02:31.5004666Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:02:31.5004870Z   restore_suffix: 
+2026-11-24T12:02:31.5005102Z   setup-ccache-action_found-cache-key: ccache-build64-clang_1795451456285
+2026-11-24T12:02:31.5005368Z   ccache_symlinks_path: /usr/lib/ccache
+2026-11-24T12:02:31.5005557Z ##[endgroup]
+2026-11-24T12:02:31.5659637Z Applying: spirv-cross, shaderc: skip unused stuff
+2026-11-24T12:02:31.5811162Z Applying: packages: compile lgpl libmpv
+2026-11-24T12:02:31.5842740Z + getopts t:c:s:e: flag
+2026-11-24T12:02:31.5843036Z + case "${flag}" in
+2026-11-24T12:02:31.5843280Z + target=64
+2026-11-24T12:02:31.5843441Z + getopts t:c:s:e: flag
+2026-11-24T12:02:31.5843643Z + case "${flag}" in
+2026-11-24T12:02:31.5843799Z + compiler=clang
+2026-11-24T12:02:31.5843957Z + getopts t:c:s:e: flag
+2026-11-24T12:02:31.5844110Z + case "${flag}" in
+2026-11-24T12:02:31.5844268Z + simple_package=true
+2026-11-24T12:02:31.5844650Z + getopts t:c:s:e: flag
+2026-11-24T12:02:31.5844918Z + main 64 clang true
+2026-11-24T12:02:31.5845733Z ++ pwd
+2026-11-24T12:02:31.5847550Z + gitdir=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake
+2026-11-24T12:02:31.5850912Z ++ pwd
+2026-11-24T12:02:31.5853509Z + clang_root=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/clang_root
+2026-11-24T12:02:31.5857126Z ++ pwd
+2026-11-24T12:02:31.5858696Z + buildroot=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake
+2026-11-24T12:02:31.5862611Z ++ pwd
+2026-11-24T12:02:31.5864056Z + srcdir=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/src_packages
+2026-11-24T12:02:31.5864747Z + local target=64
+2026-11-24T12:02:31.5865105Z + compiler=clang
+2026-11-24T12:02:31.5865369Z + simple_package=true
+2026-11-24T12:02:31.5865593Z + prepare
+2026-11-24T12:02:31.5865860Z + mkdir -p ./release
+2026-11-24T12:02:31.5884773Z + '[' true '!=' true ']'
+2026-11-24T12:02:31.5885193Z + '[' 64 == 32 ']'
+2026-11-24T12:02:31.5885692Z + '[' 64 == 64 ']'
+2026-11-24T12:02:31.5885924Z + package 64
+2026-11-24T12:02:31.5886249Z + local bit=64
+2026-11-24T12:02:31.5886511Z + '[' 64 == 32 ']'
+2026-11-24T12:02:31.5886798Z + '[' 64 == 64 ']'
+2026-11-24T12:02:31.5887137Z + local arch=x86_64
+2026-11-24T12:02:31.5887461Z + build 64 x86_64
+2026-11-24T12:02:31.5887685Z + local bit=64
+2026-11-24T12:02:31.5887906Z + local arch=x86_64
+2026-11-24T12:02:31.5888131Z + local gcc_arch=
+2026-11-24T12:02:31.5888367Z + '[' clang == clang ']'
+2026-11-24T12:02:31.5888973Z + clang_option=(-DCMAKE_INSTALL_PREFIX=$clang_root -DMINGW_INSTALL_PREFIX=$buildroot/build$bit/install/$arch-w64-mingw32 -DCLANG_PACKAGES_LTO=ON)
+2026-11-24T12:02:31.5891592Z + cmake -Wno-dev --fresh -DTARGET_ARCH=x86_64-w64-mingw32 -DCOMPILER_TOOLCHAIN=clang -DCMAKE_INSTALL_PREFIX=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/clang_root -DMINGW_INSTALL_PREFIX=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/install/x86_64-w64-mingw32 -DCLANG_PACKAGES_LTO=ON -DENABLE_CCACHE=ON -DSINGLE_SOURCE_LOCATION=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/src_packages -DRUSTUP_LOCATION=/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup -G Ninja -H/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake -B/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64
+2026-11-24T12:02:31.5964231Z The -H option is deprecated.  Use -S instead.
+2026-11-24T12:02:31.5985856Z The no-dev option is deprecated.  Use -Wno-author instead.
+2026-11-24T12:02:31.6529820Z -- The C compiler identification is GNU 16.2.1
+2026-11-24T12:02:31.6598946Z -- Detecting C compiler ABI info
+2026-11-24T12:02:31.7053211Z -- Detecting C compiler ABI info - done
+2026-11-24T12:02:31.7126866Z -- Check for working C compiler: /usr/sbin/cc - skipped
+2026-11-24T12:02:31.7128865Z -- Detecting C compile features
+2026-11-24T12:02:31.7132130Z -- Detecting C compile features - done
+2026-11-24T12:02:31.9652461Z -- MINGW_INSTALL_PREFIX dir: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/install/x86_64-w64-mingw32
+2026-11-24T12:02:31.9653264Z -- SINGLE_SOURCE_LOCATION dir: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/src_packages
+2026-11-24T12:02:31.9654360Z -- RUSTUP_LOCATION dir: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup
+2026-11-24T12:02:31.9654999Z -- Compiler used: clang
+2026-11-24T12:02:31.9655270Z -- Malloc: /usr/lib/libmimalloc.so
+2026-11-24T12:02:31.9655545Z -- Ccache: ON
+2026-11-24T12:02:31.9655800Z -- Target toolchain to build: x86_64-w64-mingw32
+2026-11-24T12:02:32.1535501Z -- Parsing 17 toolchain packages
+2026-11-24T12:02:33.7391689Z -- Parsing 106 packages
+2026-11-24T12:02:33.7394884Z -- Configuring done (2.1s)
+2026-11-24T12:02:34.8176062Z -- Generating done (1.1s)
+2026-11-24T12:02:34.8177194Z -- Build files have been written to: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64
+2026-11-24T12:02:34.9188857Z + ninja -C /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64 download
+2026-11-24T12:02:34.9207446Z ninja: Entering directory `/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64'
+2026-11-24T12:02:35.0567959Z [1/1] cd /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/packages && /usr/sbin/cmake --build /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64 --target xz-download lzo-download uchardet-download libsamplerate-download rubberband-download zlib-download zstd-download bzip2-download libjpeg-download lcms2-download lame-download ogg-download vorbis-download opus-dnn-download opus-download speex-download libmodplug-download libvpx-download xvidcore-download game-music-emu-download libpng-download x264-download x265-download libdvdcss-download libdvdread-download libdvdnav-download libiconv-download luajit-download fribidi-download expat-download libxml2-download brotli-download freetype2-download libudfread-download libbluray-download harfbuzz-download libsoxr-download graphengine-download libzimg-download fontconfig-download libunibreak-download libass-download subrandr-download libvpl-download amf-headers-download avisynth-headers-download nvcodec-headers-download libmysofa-download aom-download xxhash-download dav1d-download libwebp-download vapoursynth-download libbs2b-download openssl-download libssh-download libsrt-download libarchive-download highway-download libjxl-download uavs3d-download davs2-download angle-headers-download mujs-download spirv-headers-download spirv-tools-download spirv-cross-download glslang-download vulkan-header-download vulkan-download libsdl2-download openal-soft-download libopenmpt-download shaderc-download glad-download fast_float-download svtav1-download libplacebo-download libva-download libzvbi-download libaribcaption-download ffmpeg-download ngtcp2-download nghttp3-download nghttp2-download c-ares-download libpsl-download mpv-download mpv-release-download mpv-packaging-download
+2026-11-24T12:02:35.0573089Z [1/9] Creating directories for 'game-music-emu'
+2026-11-24T12:02:35.0573439Z [2/9] Creating directories for 'expat'
+2026-11-24T12:02:35.0573771Z [3/9] Creating directories for 'mpv-packaging'
+2026-11-24T12:02:35.0574140Z [4/9] Performing check-git step for 'mpv-packaging'
+2026-11-24T12:02:35.0574630Z [5/9] Performing check-git step for 'expat'
+2026-11-24T12:02:35.0574982Z [6/9] Performing check-git step for 'game-music-emu'
+2026-11-24T12:02:35.0575385Z [7/9] Performing download step (git clone) for 'mpv-packaging'
+2026-11-24T12:02:35.0575790Z [8/9] Performing download step (git clone) for 'expat'
+2026-11-24T12:02:35.0576192Z [9/9] Performing download step (git clone) for 'game-music-emu'
+2026-11-24T12:02:35.0576568Z + '[' clang == gcc ']'
+2026-11-24T12:02:35.0576817Z + '[' clang == clang ']'
+2026-11-24T12:02:35.0577201Z ++ ls -A /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/clang_root/bin/clang
+2026-11-24T12:02:35.0594326Z + '[' '!' /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/clang_root/bin/clang ']'
+2026-11-24T12:02:35.0597696Z ++ ls -A /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup/.cargo/bin
+2026-11-24T12:02:35.0616279Z + [[ ! -n cargo
+2026-11-24T12:02:35.0616438Z cargo-cache
+2026-11-24T12:02:35.0616683Z cargo-clippy
+2026-11-24T12:02:35.0616987Z cargo-fmt
+2026-11-24T12:02:35.0617576Z cargo-miri
+2026-11-24T12:02:35.0617791Z clippy-driver
+2026-11-24T12:02:35.0618014Z rls
+2026-11-24T12:02:35.0618219Z rust-analyzer
+2026-11-24T12:02:35.0618401Z rust-gdb
+2026-11-24T12:02:35.0618541Z rust-gdbgui
+2026-11-24T12:02:35.0618678Z rust-lldb
+2026-11-24T12:02:35.0618818Z rustc
+2026-11-24T12:02:35.0618956Z rustdoc
+2026-11-24T12:02:35.0619086Z rustfmt
+2026-11-24T12:02:35.0619222Z rustup ]]
+2026-11-24T12:02:35.0619448Z + ninja -C /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64 update
+2026-11-24T12:02:35.0645081Z ninja: Entering directory `/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64'
+2026-11-24T12:02:47.5441539Z [1/1] Updating git repo
+2026-11-24T12:02:47.5441998Z [1/84] Performing force-update step for 'rubberband'
+2026-11-24T12:02:47.5442396Z [2/84] Performing force-update step for 'libsamplerate'
+2026-11-24T12:02:47.5442746Z [3/84] Performing force-update step for 'zlib'
+2026-11-24T12:02:47.5443074Z [4/84] Performing force-update step for 'libjpeg'
+2026-11-24T12:02:47.5443408Z [5/84] Performing force-update step for 'lcms2'
+2026-11-24T12:02:47.5443767Z [6/84] Performing force-update step for 'bzip2'
+2026-11-24T12:02:47.5444100Z [7/84] Performing force-update step for 'uchardet'
+2026-11-24T12:02:47.5444543Z [8/84] Performing force-update step for 'xz'
+2026-11-24T12:02:47.5444870Z From https://github.com/tukaani-project/xz
+2026-11-24T12:02:47.5445194Z    288448f..c308e9f  master     -> origin/master
+2026-11-24T12:02:47.5445564Z  + e42817d...d19b15f prefetch   -> origin/prefetch  (forced update)
+2026-11-24T12:02:47.5445919Z Removing xz stamp files.
+2026-11-24T12:02:47.5446187Z [9/84] Performing force-update step for 'ogg'
+2026-11-24T12:02:47.5446501Z [10/84] Performing force-update step for 'zstd'
+2026-11-24T12:02:47.5446816Z From https://github.com/facebook/zstd
+2026-11-24T12:02:47.5447179Z  - [deleted]         (none)                  -> origin/cli-stdin-after-dashdash
+2026-11-24T12:02:47.5447582Z    6db854c..439044e  dev                     -> origin/dev
+2026-11-24T12:02:47.5447959Z  * [new branch]      changelog160            -> origin/changelog160
+2026-11-24T12:02:47.5448412Z  * [new branch]      doc-decompress-dst-scratch -> origin/doc-decompress-dst-scratch
+2026-11-24T12:02:47.5448860Z  * [new branch]      pr-2261                 -> origin/pr-2261
+2026-11-24T12:02:47.5449343Z  + b898043...76989ee recursive-filename-list -> origin/recursive-filename-list  (forced update)
+2026-11-24T12:02:47.5449834Z    f8745da..916e8e7  release                 -> origin/release
+2026-11-24T12:02:47.5450240Z  * [new branch]      zstdless-dashdash       -> origin/zstdless-dashdash
+2026-11-24T12:02:47.5450613Z  * [new tag]         v1.6.0                  -> v1.6.0
+2026-11-24T12:02:47.5450915Z Removing zstd stamp files.
+2026-11-24T12:02:47.5451324Z [11/84] Performing force-update step for 'vorbis'
+2026-11-24T12:02:47.5451545Z [12/84] Performing force-update step for 'speex'
+2026-11-24T12:02:47.5451873Z [13/84] Performing force-update step for 'lame'
+2026-11-24T12:02:47.5452196Z [14/84] Performing force-update step for 'opus'
+2026-11-24T12:02:47.5452536Z [15/84] Performing force-update step for 'libmodplug'
+2026-11-24T12:02:47.5452939Z [16/84] Performing force-update step for 'x265'
+2026-11-24T12:02:47.5453411Z [17/84] Performing force-update step for 'libpng'
+2026-11-24T12:02:47.5453878Z From https://github.com/glennrp/libpng
+2026-11-24T12:02:47.5454191Z    73a6865..c0bb005  libpng18   -> origin/libpng18
+2026-11-24T12:02:47.5454668Z [18/84] Performing force-update step for 'game-music-emu'
+2026-11-24T12:02:47.5455003Z Removing game-music-emu stamp files.
+2026-11-24T12:02:47.5455309Z [19/84] Performing force-update step for 'luajit'
+2026-11-24T12:02:47.5455627Z [20/84] Performing force-update step for 'x264'
+2026-11-24T12:02:47.5455949Z [21/84] Performing force-update step for 'libdvdcss'
+2026-11-24T12:02:47.5456168Z [22/84] Performing force-update step for 'fribidi'
+2026-11-24T12:02:47.5456385Z [23/84] Performing force-update step for 'libvpx'
+2026-11-24T12:02:47.5456616Z From https://chromium.googlesource.com/webm/libvpx
+2026-11-24T12:02:47.5457002Z    56f363c9..0c7afa13  main       -> origin/main
+2026-11-24T12:02:47.5457205Z Removing libvpx stamp files.
+2026-11-24T12:02:47.5457407Z [24/84] Performing force-update step for 'libdvdread'
+2026-11-24T12:02:47.5457629Z [25/84] Performing force-update step for 'libxml2'
+2026-11-24T12:02:47.5457848Z [26/84] Performing force-update step for 'libdvdnav'
+2026-11-24T12:02:47.5458066Z [27/84] Performing force-update step for 'brotli'
+2026-11-24T12:02:47.5458266Z From https://github.com/google/brotli
+2026-11-24T12:02:47.5458481Z  - [deleted]         (none)     -> origin/test_1026450257
+2026-11-24T12:02:47.5458706Z    fed075f..fbadc67  master     -> origin/master
+2026-11-24T12:02:47.5459044Z + ninja -C /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64 mpv-fullclean
+2026-11-24T12:02:47.5459531Z  + fdfb85a...e903a84 dependabot/github_actions/everything-d5d727fbf8 -> origin/dependabot/github_actions/everything-d5d727fbf8  (forced update)
+2026-11-24T12:02:47.5459910Z Removing brotli stamp files.
+2026-11-24T12:02:47.5460102Z [28/84] Performing force-update step for 'expat'
+2026-11-24T12:02:47.5460313Z From https://github.com/libexpat/libexpat
+2026-11-24T12:02:47.5460518Z    bbdb35e..6d29dda  master     -> origin/master
+2026-11-24T12:02:47.5460881Z  * [new branch]      issue-1525-drop-test-buffer-can-grow-to-max -> origin/issue-1525-drop-test-buffer-can-grow-to-max
+2026-11-24T12:02:47.5461220Z Removing expat stamp files.
+2026-11-24T12:02:47.5461421Z [29/84] Performing force-update step for 'libudfread'
+2026-11-24T12:02:47.5461648Z [30/84] Performing force-update step for 'freetype2'
+2026-11-24T12:02:47.5461857Z From https://github.com/freetype/freetype
+2026-11-24T12:02:47.5462066Z    504159f..d4d00b8  master     -> origin/master
+2026-11-24T12:02:47.5462265Z Removing freetype2 stamp files.
+2026-11-24T12:02:47.5462471Z [31/84] Performing force-update step for 'graphengine'
+2026-11-24T12:02:47.5462692Z [32/84] Performing force-update step for 'libbluray'
+2026-11-24T12:02:47.5462917Z [33/84] Performing force-update step for 'libzimg'
+2026-11-24T12:02:47.5463136Z [34/84] Performing force-update step for 'harfbuzz'
+2026-11-24T12:02:47.5463347Z From https://github.com/harfbuzz/harfbuzz
+2026-11-24T12:02:47.5463551Z    0342cc2b..cad7de99  main       -> origin/main
+2026-11-24T12:02:47.5463750Z Removing harfbuzz stamp files.
+2026-11-24T12:02:47.5463942Z [35/84] Performing force-update step for 'libsoxr'
+2026-11-24T12:02:47.5464168Z [36/84] Performing force-update step for 'libunibreak'
+2026-11-24T12:02:47.5464625Z [37/84] Performing force-update step for 'libass'
+2026-11-24T12:02:47.5464843Z [38/84] Performing force-update step for 'subrandr'
+2026-11-24T12:02:47.5465179Z [39/84] Performing force-update step for 'amf-headers'
+2026-11-24T12:02:47.5465422Z [40/84] Performing force-update step for 'nvcodec-headers'
+2026-11-24T12:02:47.5465657Z [41/84] Performing force-update step for 'libmysofa'
+2026-11-24T12:02:47.5465894Z [42/84] Performing force-update step for 'avisynth-headers'
+2026-11-24T12:02:47.5466133Z [43/84] Performing force-update step for 'libvpl'
+2026-11-24T12:02:47.5466344Z [44/84] Performing force-update step for 'xxhash'
+2026-11-24T12:02:47.5466561Z [45/84] Performing force-update step for 'fontconfig'
+2026-11-24T12:02:47.5466775Z [46/84] Performing force-update step for 'libbs2b'
+2026-11-24T12:02:47.5466995Z [47/84] Performing force-update step for 'vapoursynth'
+2026-11-24T12:02:47.5467217Z From https://github.com/vapoursynth/vapoursynth
+2026-11-24T12:02:47.5467436Z    b03b890..21ffd37  master         -> origin/master
+2026-11-24T12:02:47.5467679Z    e710d90..9f58d64  tileadventures -> origin/tileadventures
+2026-11-24T12:02:47.5467916Z [48/84] Performing force-update step for 'libsrt'
+2026-11-24T12:02:47.5468133Z [49/84] Performing force-update step for 'libssh'
+2026-11-24T12:02:47.5468341Z [50/84] Performing force-update step for 'libwebp'
+2026-11-24T12:02:47.5468566Z From https://chromium.googlesource.com/webm/libwebp
+2026-11-24T12:02:47.5468789Z    df4dd2b..5eddebf  main       -> origin/main
+2026-11-24T12:02:47.5469074Z Removing libwebp stamp files.
+2026-11-24T12:02:47.5469267Z [51/84] Performing force-update step for 'libjxl'
+2026-11-24T12:02:47.5469473Z From https://github.com/libjxl/libjxl
+2026-11-24T12:02:47.5469727Z  + ab8a098...2a1e426 test_highway       -> origin/test_highway  (forced update)
+2026-11-24T12:02:47.5470047Z  + c94dd73...40a82de test_highway_1.0.7 -> origin/test_highway_1.0.7  (forced update)
+2026-11-24T12:02:47.5470370Z  + 48ca2ae...8e09bee test_highway_1.1.0 -> origin/test_highway_1.1.0  (forced update)
+2026-11-24T12:02:47.5470692Z  + 7cd1c7e...2c6bb59 test_highway_1.3.0 -> origin/test_highway_1.3.0  (forced update)
+2026-11-24T12:02:47.5471001Z [52/84] Performing force-update step for 'libarchive'
+2026-11-24T12:02:47.5471340Z From https://github.com/libarchive/libarchive
+2026-11-24T12:02:47.5471685Z    0fdf26e..518a93d  master     -> origin/master
+2026-11-24T12:02:47.5472259Z  * [new branch]      dependabot/github_actions/all-actions-586a1ab237 -> origin/dependabot/github_actions/all-actions-586a1ab237
+2026-11-24T12:02:47.5472840Z Removing libarchive stamp files.
+2026-11-24T12:02:47.5473137Z [53/84] Performing force-update step for 'uavs3d'
+2026-11-24T12:02:47.5473460Z [54/84] Performing force-update step for 'davs2'
+2026-11-24T12:02:47.5473775Z [55/84] Performing force-update step for 'aom'
+2026-11-24T12:02:47.5474100Z From https://aomedia.googlesource.com/aom
+2026-11-24T12:02:47.5474521Z    5346eba9..cbe535b0  main       -> origin/main
+2026-11-24T12:02:47.5474821Z Removing aom stamp files.
+2026-11-24T12:02:47.5475106Z [56/84] Performing force-update step for 'highway'
+2026-11-24T12:02:47.5475433Z From https://github.com/google/highway
+2026-11-24T12:02:47.5475854Z  - [deleted]         (none)     -> origin/dependabot/github_actions/step-security/harden-runner-2.23.0
+2026-11-24T12:02:47.5476150Z    ae90557..be63136  master     -> origin/master
+2026-11-24T12:02:47.5476401Z  + 5e6f0e8...f5daff5 gh-pages   -> origin/gh-pages  (forced update)
+2026-11-24T12:02:47.5476634Z Removing highway stamp files.
+2026-11-24T12:02:47.5476841Z [57/84] Performing force-update step for 'spirv-headers'
+2026-11-24T12:02:47.5477075Z [58/84] Performing force-update step for 'openssl'
+2026-11-24T12:02:47.5477287Z From https://github.com/openssl/openssl
+2026-11-24T12:02:47.5477509Z    d8b4072ca..18d0baa70  master      -> origin/master
+2026-11-24T12:02:47.5477747Z    42919a7f4..1ad851363  openssl-3.5 -> origin/openssl-3.5
+2026-11-24T12:02:47.5477992Z    e8373312f..fecc9ee38  openssl-4.0 -> origin/openssl-4.0
+2026-11-24T12:02:47.5478234Z    d8521c3f8..a7e57082c  openssl-4.1 -> origin/openssl-4.1
+2026-11-24T12:02:47.5478447Z Removing openssl stamp files.
+2026-11-24T12:02:47.5478749Z [59/84] Performing force-update step for 'glslang'
+2026-11-24T12:02:47.5478980Z [60/84] Performing force-update step for 'vulkan-header'
+2026-11-24T12:02:47.5479223Z [61/84] Performing force-update step for 'angle-headers'
+2026-11-24T12:02:47.5479452Z From https://github.com/google/angle
+2026-11-24T12:02:47.5479695Z    b6b709ce7..07179e0b5  main             -> origin/main
+2026-11-24T12:02:47.5479950Z    0b547a116..71dd013cb  chromium/8078    -> origin/chromium/8078
+2026-11-24T12:02:47.5480220Z    cb3a38f37..ca941e3a4  chromium/8127    -> origin/chromium/8127
+2026-11-24T12:02:47.5480485Z    3fe66f897..9cb758f56  chromium/8154    -> origin/chromium/8154
+2026-11-24T12:02:47.5480748Z  * [new branch]          chromium/8154_18 -> origin/chromium/8154_18
+2026-11-24T12:02:47.5481003Z  * [new branch]          chromium/8181    -> origin/chromium/8181
+2026-11-24T12:02:47.5481224Z Removing angle-headers stamp files.
+2026-11-24T12:02:47.5481428Z [62/84] Performing force-update step for 'dav1d'
+2026-11-24T12:02:47.5481646Z From https://code.videolan.org/videolan/dav1d
+2026-11-24T12:02:47.5481862Z    2a0775c..918e7a6  master     -> origin/master
+2026-11-24T12:02:47.5482058Z Removing dav1d stamp files.
+2026-11-24T12:02:47.5482285Z [63/84] Performing force-update step for 'spirv-tools'
+2026-11-24T12:02:47.5482552Z From https://github.com/KhronosGroup/SPIRV-Tools
+2026-11-24T12:02:47.5482926Z  - [deleted]         (none)     -> origin/dependabot/github_actions/github-actions-f0f0f7cb08
+2026-11-24T12:02:47.5483196Z    3c8fd35..4a21a48  main       -> origin/main
+2026-11-24T12:02:47.5483559Z  * [new branch]      dependabot/github_actions/github-actions-557fdf21be -> origin/dependabot/github_actions/github-actions-557fdf21be
+2026-11-24T12:02:47.5483961Z  + 0b2c8fb...7cb33f7 roll_deps  -> origin/roll_deps  (forced update)
+2026-11-24T12:02:47.5484192Z Removing spirv-tools stamp files.
+2026-11-24T12:02:47.5484522Z [64/84] Performing force-update step for 'spirv-cross'
+2026-11-24T12:02:47.5484762Z [65/84] Performing force-update step for 'shaderc'
+2026-11-24T12:02:47.5484980Z [66/84] Performing force-update step for 'glad'
+2026-11-24T12:02:47.5485202Z [67/84] Performing force-update step for 'fast_float'
+2026-11-24T12:02:47.5485425Z [68/84] Performing force-update step for 'vulkan'
+2026-11-24T12:02:47.5485650Z From https://github.com/KhronosGroup/Vulkan-Loader
+2026-11-24T12:02:47.5485877Z    5aa1979f..7d76ff3c  main       -> origin/main
+2026-11-24T12:02:47.5486078Z Removing vulkan stamp files.
+2026-11-24T12:02:47.5486272Z [69/84] Performing force-update step for 'libsdl2'
+2026-11-24T12:02:47.5486484Z From https://github.com/libsdl-org/SDL
+2026-11-24T12:02:47.5486696Z    31a04a73..b0c3e706  main          -> origin/main
+2026-11-24T12:02:47.5486936Z    1db9247d..95ac1784  release-3.4.x -> origin/release-3.4.x
+2026-11-24T12:02:47.5487173Z [70/84] Performing force-update step for 'openal-soft'
+2026-11-24T12:02:47.5487388Z From https://github.com/kcat/openal-soft
+2026-11-24T12:02:47.5487598Z    2934c1b..7691c23  master     -> origin/master
+2026-11-24T12:02:47.5487801Z Removing openal-soft stamp files.
+2026-11-24T12:02:47.5487997Z [71/84] Performing force-update step for 'libva'
+2026-11-24T12:02:47.5488209Z [72/84] Performing force-update step for 'svtav1'
+2026-11-24T12:02:47.5488419Z From https://github.com/AOMediaCodec/SVT-AV1
+2026-11-24T12:02:47.5488677Z  * [new branch]      neon-i8mm-convolve-sr -> origin/neon-i8mm-convolve-sr
+2026-11-24T12:02:47.5488937Z [73/84] Performing force-update step for 'libzvbi'
+2026-11-24T12:02:47.5489152Z [74/84] Performing force-update step for 'ngtcp2'
+2026-11-24T12:02:47.5489364Z [75/84] Performing force-update step for 'nghttp3'
+2026-11-24T12:02:47.5489582Z [76/84] Performing force-update step for 'mujs'
+2026-11-24T12:02:47.5489791Z From https://codeberg.org/ccxvii/mujs
+2026-11-24T12:02:47.5489993Z    e9090f1..a968144  master     -> origin/master
+2026-11-24T12:02:47.5490186Z Removing mujs stamp files.
+2026-11-24T12:02:47.5490369Z [77/84] Performing force-update step for 'libpsl'
+2026-11-24T12:02:47.5490593Z [78/84] Performing force-update step for 'libplacebo'
+2026-11-24T12:02:47.5490913Z From https://github.com/haasn/libplacebo
+2026-11-24T12:02:47.5491117Z    70c5059..4e1a320  master     -> origin/master
+2026-11-24T12:02:47.5491363Z  + 0d71f5d...dcbabbd gh-pages   -> origin/gh-pages  (forced update)
+2026-11-24T12:02:47.5491595Z Removing libplacebo stamp files.
+2026-11-24T12:02:47.5491792Z [79/84] Performing force-update step for 'c-ares'
+2026-11-24T12:02:47.5492007Z [80/84] Performing force-update step for 'nghttp2'
+2026-11-24T12:02:47.5492251Z [81/84] Performing force-update step for 'libaribcaption'
+2026-11-24T12:02:47.5492479Z From https://github.com/xqq/libaribcaption
+2026-11-24T12:02:47.5492690Z    5f528ce..4a4ef08  master     -> origin/master
+2026-11-24T12:02:47.5492892Z Removing libaribcaption stamp files.
+2026-11-24T12:02:47.5493114Z [82/84] Performing force-update step for 'mpv-packaging'
+2026-11-24T12:02:47.5493333Z Removing mpv-packaging stamp files.
+2026-11-24T12:02:47.5493534Z [83/84] Performing force-update step for 'mpv'
+2026-11-24T12:02:47.5493755Z [84/84] Performing force-update step for 'ffmpeg'
+2026-11-24T12:02:47.5493960Z From https://github.com/FFmpeg/FFmpeg
+2026-11-24T12:02:47.5494174Z    4dfdbc94c..9ec5cf1aa  master      -> origin/master
+2026-11-24T12:02:47.5495083Z    660b5aa7d..a8029b652  release/8.1 -> origin/release/8.1
+2026-11-24T12:02:47.5495431Z    ac1c6e003..4d831360c  release/9.0 -> origin/release/9.0
+2026-11-24T12:02:47.5495643Z Removing ffmpeg stamp files.
+2026-11-24T12:02:47.5495920Z ninja: Entering directory `/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64'
+2026-11-24T12:02:47.6907736Z [1/1] Deleting all stamp files of mpv package
+2026-11-24T12:02:47.6916123Z + ninja -C /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64 mpv
+2026-11-24T12:02:47.6945190Z ninja: Entering directory `/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64'
+2026-11-24T12:02:47.7458813Z [1/298] Creating directories for 'brotli'
+2026-11-24T12:02:47.7459252Z [2/298] Creating directories for 'spirv-tools'
+2026-11-24T12:02:47.7507113Z [3/298] Creating directories for 'zstd'
+2026-11-24T12:02:47.7806002Z [4/298] Performing check-git step for 'brotli'
+2026-11-24T12:02:47.7889627Z [5/298] Performing check-git step for 'zstd'
+2026-11-24T12:02:47.7923338Z [6/298] Creating directories for 'freetype2'
+2026-11-24T12:02:47.7997353Z [7/298] Performing check-git step for 'spirv-tools'
+2026-11-24T12:02:47.8133788Z [8/298] Performing check-git step for 'freetype2'
+2026-11-24T12:02:47.8136646Z [9/298] Creating directories for 'vulkan'
+2026-11-24T12:02:47.8173462Z [10/298] Performing check-git step for 'vulkan'
+2026-11-24T12:02:47.8290112Z [11/298] Performing download step (git clone) for 'zstd'
+2026-11-24T12:02:47.8372923Z [12/298] Performing download step (git clone) for 'spirv-tools'
+2026-11-24T12:02:47.8432649Z [13/298] Performing download step (git clone) for 'brotli'
+2026-11-24T12:02:47.8530108Z [14/298] Performing download step (git clone) for 'vulkan'
+2026-11-24T12:02:47.8537247Z [15/298] No update step for 'zstd'
+2026-11-24T12:02:47.8631203Z [16/298] No update step for 'spirv-tools'
+2026-11-24T12:02:47.8708590Z [17/298] Performing download step (git clone) for 'freetype2'
+2026-11-24T12:02:47.8759780Z [18/298] No update step for 'brotli'
+2026-11-24T12:02:47.8870195Z [19/298] Performing write-head step for 'spirv-tools'
+2026-11-24T12:02:47.8956193Z [20/298] Performing write-head step for 'brotli'
+2026-11-24T12:02:47.9048728Z [21/298] Performing check-git step for 'harfbuzz'
+2026-11-24T12:02:47.9058146Z [22/298] Performing write-head step for 'zstd'
+2026-11-24T12:02:47.9088182Z [23/298] No update step for 'vulkan'
+2026-11-24T12:02:47.9097473Z [24/298] No patch step for 'spirv-tools'
+2026-11-24T12:02:47.9178977Z [25/298] No patch step for 'brotli'
+2026-11-24T12:02:47.9289234Z [26/298] Performing write-head step for 'vulkan'
+2026-11-24T12:02:47.9326170Z [27/298] No configure step for 'spirv-tools'
+2026-11-24T12:02:47.9400243Z [28/298] Creating directories for 'harfbuzz'
+2026-11-24T12:02:47.9423979Z [29/298] No patch step for 'zstd'
+2026-11-24T12:02:47.9546234Z [30/298] Performing force-meson-configure step for 'zstd'
+2026-11-24T12:02:47.9668505Z [31/298] Creating directories for 'openssl'
+2026-11-24T12:02:47.9836534Z [32/298] No build step for 'spirv-tools'
+2026-11-24T12:02:47.9906023Z [33/298] No patch step for 'vulkan'
+2026-11-24T12:02:48.0146830Z [34/298] Performing check-git step for 'openssl'
+2026-11-24T12:02:48.0355991Z [35/298] No install step for 'spirv-tools'
+2026-11-24T12:02:48.0700820Z [36/298] Creating directories for 'highway'
+2026-11-24T12:02:48.0955594Z [37/298] Performing check-git step for 'highway'
+2026-11-24T12:02:48.1291232Z [38/298] Performing download step (git clone) for 'harfbuzz'
+2026-11-24T12:02:48.1901846Z [39/298] Performing download step (git clone) for 'openssl'
+2026-11-24T12:02:48.2276274Z [40/298] Performing download step (git clone) for 'highway'
+2026-11-24T12:02:48.2925757Z [41/298] No update step for 'highway'
+2026-11-24T12:02:48.3486761Z [42/298] Performing check-git step for 'xz'
+2026-11-24T12:02:48.4096276Z [43/298] Performing write-head step for 'highway'
+2026-11-24T12:02:48.4287791Z [44/298] Performing force-meson-configure step for 'highway'
+2026-11-24T12:02:48.4753437Z [45/298] Creating directories for 'xz'
+2026-11-24T12:02:48.4909255Z [46/298] No patch step for 'highway'
+2026-11-24T12:02:48.5682596Z [47/298] Deleting build directory of spirv-tools package after install
+2026-11-24T12:02:48.6000167Z [48/298] Performing check-git step for 'libvpx'
+2026-11-24T12:02:48.6406147Z [49/298] Creating directories for 'libvpx'
+2026-11-24T12:02:48.6534241Z [50/298] Completed 'spirv-tools'
+2026-11-24T12:02:48.7117031Z [51/298] Performing configure step for 'brotli'
+2026-11-24T12:02:48.7511570Z [52/298] Performing check-git step for 'aom'
+2026-11-24T12:02:48.8102997Z [53/298] Creating directories for 'aom'
+2026-11-24T12:02:49.0405593Z [54/298] Performing check-git step for 'dav1d'
+2026-11-24T12:02:49.1369166Z [55/298] Creating directories for 'dav1d'
+2026-11-24T12:02:49.4512398Z [56/298] Performing check-git step for 'libwebp'
+2026-11-24T12:02:49.4956223Z [57/298] Creating directories for 'libwebp'
+2026-11-24T12:02:49.7586262Z [58/298] Performing check-git step for 'openal-soft'
+2026-11-24T12:02:49.9433909Z [59/298] Creating directories for 'openal-soft'
+2026-11-24T12:02:50.3227247Z [60/298] Performing check-git step for 'libplacebo'
+2026-11-24T12:02:50.3484707Z [61/298] Performing configure step for 'vulkan'
+2026-11-24T12:02:50.5146373Z [62/298] Creating directories for 'libplacebo'
+2026-11-24T12:02:50.8763273Z [63/298] Performing check-git step for 'libaribcaption'
+2026-11-24T12:02:50.9845713Z [64/298] Creating directories for 'libaribcaption'
+2026-11-24T12:02:51.2852878Z [65/298] Performing download step (git clone) for 'xz'
+2026-11-24T12:02:51.4101700Z [66/298] Performing download step (git clone) for 'libvpx'
+2026-11-24T12:02:51.5726659Z [67/298] Performing download step (git clone) for 'aom'
+2026-11-24T12:02:51.7356763Z [68/298] Performing download step (git clone) for 'dav1d'
+2026-11-24T12:02:51.9490569Z [69/298] Performing download step (git clone) for 'libwebp'
+2026-11-24T12:02:52.2576328Z [70/298] Performing download step (git clone) for 'openal-soft'
+2026-11-24T12:02:52.6042428Z [71/298] Performing download step (git clone) for 'libplacebo'
+2026-11-24T12:02:52.6936617Z [72/298] Performing download step (git clone) for 'libaribcaption'
+2026-11-24T12:02:52.7647694Z [73/298] No update step for 'xz'
+2026-11-24T12:02:52.8456792Z [74/298] Performing write-head step for 'xz'
+2026-11-24T12:02:52.9044745Z [75/298] No update step for 'libvpx'
+2026-11-24T12:02:53.0144358Z [76/298] Performing write-head step for 'libvpx'
+2026-11-24T12:02:53.0602046Z [77/298] No update step for 'aom'
+2026-11-24T12:02:53.1579566Z [78/298] Performing configure step for 'zstd'
+2026-11-24T12:02:53.2166953Z [79/298] Performing write-head step for 'aom'
+2026-11-24T12:02:53.5190968Z [80/298] No update step for 'dav1d'
+2026-11-24T12:02:53.8269762Z [81/298] Performing write-head step for 'dav1d'
+2026-11-24T12:02:53.9240972Z [82/298] No update step for 'libwebp'
+2026-11-24T12:02:54.2092112Z [83/298] Performing write-head step for 'libwebp'
+2026-11-24T12:02:54.2640534Z [84/298] Performing configure step for 'highway'
+2026-11-24T12:02:54.2806414Z [85/298] No patch step for 'xz'
+2026-11-24T12:02:54.6559504Z [86/298] No patch step for 'libvpx'
+2026-11-24T12:02:54.9973269Z [87/298] No patch step for 'aom'
+2026-11-24T12:02:55.2449783Z [88/298] Performing force-meson-configure step for 'dav1d'
+2026-11-24T12:02:55.6009586Z [89/298] No patch step for 'dav1d'
+2026-11-24T12:02:55.9903602Z [90/298] No patch step for 'libwebp'
+2026-11-24T12:02:56.0147629Z [91/298] Performing configure step for 'shaderc'
+2026-11-24T12:03:02.7631376Z [92/298] Performing build step for 'brotli'
+2026-11-24T12:03:03.4436167Z [93/298] Performing install step for 'brotli'
+2026-11-24T12:03:04.5236219Z [94/298] Deleting build directory of brotli package after install
+2026-11-24T12:03:04.8556074Z [95/298] Completed 'brotli'
+2026-11-24T12:03:05.0567912Z [96/298] No update step for 'freetype2'
+2026-11-24T12:03:05.4300721Z [97/298] Performing write-head step for 'freetype2'
+2026-11-24T12:03:05.6468913Z [98/298] Performing force-meson-configure step for 'freetype2'
+2026-11-24T12:03:05.9158512Z [99/298] No patch step for 'freetype2'
+2026-11-24T12:03:09.0068447Z [100/298] Performing build step for 'zstd'
+2026-11-24T12:03:12.3485812Z [101/298] Performing install step for 'zstd'
+2026-11-24T12:03:12.9949123Z [102/298] Deleting build directory of zstd package after install
+2026-11-24T12:03:13.3540831Z [103/298] Completed 'zstd'
+2026-11-24T12:03:13.6156425Z [104/298] No update step for 'openssl'
+2026-11-24T12:03:13.8231454Z [105/298] Performing write-head step for 'openssl'
+2026-11-24T12:03:14.8128474Z [106/298] Performing patch step for 'openssl'
+2026-11-24T12:03:14.8145896Z Applying: Workaround missing flag in MinGW
+2026-11-24T12:03:15.7615045Z [107/298] Performing configure step for 'freetype2'
+2026-11-24T12:03:24.7055771Z [108/298] Performing build step for 'freetype2'
+2026-11-24T12:03:26.5656107Z [109/298] Performing build step for 'vulkan'
+2026-11-24T12:03:26.8916289Z [110/298] Performing install step for 'vulkan'
+2026-11-24T12:03:27.4107865Z [111/298] Deleting build directory of vulkan package after install
+2026-11-24T12:03:27.4577463Z [112/298] Performing install step for 'freetype2'
+2026-11-24T12:03:27.6132650Z [113/298] Completed 'vulkan'
+2026-11-24T12:03:28.2666401Z [114/298] Deleting build directory of freetype2 package after install
+2026-11-24T12:03:28.3342000Z [115/298] Completed 'freetype2'
+2026-11-24T12:03:28.3722995Z [116/298] No update step for 'harfbuzz'
+2026-11-24T12:03:28.6003199Z [117/298] Performing write-head step for 'harfbuzz'
+2026-11-24T12:03:28.7376171Z [118/298] Performing force-meson-configure step for 'harfbuzz'
+2026-11-24T12:03:28.8936168Z [119/298] No patch step for 'harfbuzz'
+2026-11-24T12:03:37.4705816Z [120/298] Performing configure step for 'xz'
+2026-11-24T12:03:40.3540582Z [121/298] Performing build step for 'highway'
+2026-11-24T12:03:42.7476158Z [122/298] Performing install step for 'highway'
+2026-11-24T12:03:43.1010492Z [123/298] Performing configure step for 'harfbuzz'
+2026-11-24T12:03:44.2088342Z [124/298] Deleting build directory of highway package after install
+2026-11-24T12:03:44.5068164Z [125/298] Completed 'highway'
+2026-11-24T12:03:59.2064840Z [126/298] Performing configure step for 'openssl'
+2026-11-24T12:04:07.3438152Z [127/298] Performing configure step for 'libvpx'
+2026-11-24T12:04:08.7340208Z [128/298] Performing configure step for 'fontconfig'
+2026-11-24T12:04:16.3519072Z [129/298] Performing configure step for 'libbluray'
+2026-11-24T12:04:45.5187905Z [130/298] Performing build step for 'fontconfig'
+2026-11-24T12:04:49.3846096Z [131/298] Performing install step for 'fontconfig'
+2026-11-24T12:04:49.9986753Z [132/298] Deleting build directory of fontconfig package after install
+2026-11-24T12:04:50.2763979Z [133/298] Completed 'fontconfig'
+2026-11-24T12:04:50.5523618Z [134/298] No update step for 'libaribcaption'
+2026-11-24T12:04:50.8546471Z [135/298] Performing write-head step for 'libaribcaption'
+2026-11-24T12:04:51.0350170Z [136/298] No patch step for 'libaribcaption'
+2026-11-24T12:05:02.4455898Z [137/298] Performing configure step for 'dav1d'
+2026-11-24T12:05:20.2497090Z [138/298] Performing configure step for 'aom'
+2026-11-24T12:05:27.6496241Z [139/298] Performing configure step for 'libwebp'
+2026-11-24T12:05:31.7726004Z [140/298] Performing configure step for 'libaribcaption'
+2026-11-24T12:05:45.4254180Z [141/298] Performing configure step for 'libjxl'
+2026-11-24T12:06:10.1662709Z [142/298] Performing build step for 'xz'
+2026-11-24T12:06:20.4720647Z [143/298] Performing configure step for 'libsdl2'
+2026-11-24T12:06:24.2191085Z [144/298] Performing build step for 'libbluray'
+2026-11-24T12:08:32.5248356Z [145/298] Performing build step for 'libsdl2'
+2026-11-24T12:08:33.4496319Z [146/298] Performing install step for 'libsdl2'
+2026-11-24T12:08:35.2248094Z [147/298] Deleting build directory of libsdl2 package after install
+2026-11-24T12:08:35.6292629Z [148/298] Completed 'libsdl2'
+2026-11-24T12:08:35.8765124Z [149/298] No update step for 'openal-soft'
+2026-11-24T12:08:36.0866283Z [150/298] Performing write-head step for 'openal-soft'
+2026-11-24T12:08:36.3646100Z [151/298] No patch step for 'openal-soft'
+2026-11-24T12:09:09.2934857Z [152/298] Performing build step for 'harfbuzz'
+2026-11-24T12:09:12.4514518Z [153/298] Performing install step for 'harfbuzz'
+2026-11-24T12:09:14.1371697Z [154/298] Deleting build directory of harfbuzz package after install
+2026-11-24T12:09:14.3809785Z [155/298] Completed 'harfbuzz'
+2026-11-24T12:09:15.3256536Z [156/298] Performing build step for 'libvpx'
+2026-11-24T12:09:17.9686073Z [157/298] Performing configure step for 'openal-soft'
+2026-11-24T12:09:33.2254353Z [158/298] Performing configure step for 'libass'
+2026-11-24T12:09:54.5626052Z [159/298] Performing build step for 'libass'
+2026-11-24T12:10:37.7516491Z [160/298] Performing configure step for 'libopenmpt'
+2026-11-24T12:11:16.6556495Z [161/298] Performing build step for 'libwebp'
+2026-11-24T12:12:52.1042948Z [162/298] Performing build step for 'aom'
+2026-11-24T12:12:56.1628165Z [163/298] Performing build step for 'libopenmpt'
+2026-11-24T12:13:28.8660162Z [164/298] Performing build step for 'libaribcaption'
+2026-11-24T12:13:29.2539209Z [165/298] Performing install step for 'xz'
+2026-11-24T12:13:31.3713625Z [166/298] Performing install step for 'libvpx'
+2026-11-24T12:13:33.0356364Z [167/298] Performing install step for 'libbluray'
+2026-11-24T12:13:37.4866019Z [168/298] Performing install step for 'libass'
+2026-11-24T12:13:38.2007198Z [169/298] Performing install step for 'aom'
+2026-11-24T12:13:38.7316004Z [170/298] Performing install step for 'libwebp'
+2026-11-24T12:13:39.2996552Z [171/298] Performing check-git step for 'mujs'
+2026-11-24T12:13:39.5288483Z [172/298] Creating directories for 'mujs'
+2026-11-24T12:13:44.5876223Z [173/298] Performing build step for 'dav1d'
+2026-11-24T12:13:48.2226064Z [174/298] Performing install step for 'libopenmpt'
+2026-11-24T12:13:48.6906461Z [175/298] Performing install step for 'dav1d'
+2026-11-24T12:13:48.7336910Z [176/298] Performing install step for 'libaribcaption'
+2026-11-24T12:13:49.3996987Z [177/298] Deleting build directory of xz package after install
+2026-11-24T12:13:50.3827415Z [178/298] Deleting build directory of libbluray package after install
+2026-11-24T12:13:50.6101585Z [179/298] Deleting build directory of libvpx package after install
+2026-11-24T12:13:51.1468385Z [180/298] Deleting build directory of libass package after install
+2026-11-24T12:13:51.8119846Z [181/298] Deleting build directory of dav1d package after install
+2026-11-24T12:13:52.8469688Z [182/298] Deleting build directory of libwebp package after install
+2026-11-24T12:13:53.1711139Z [183/298] Performing check-git step for 'libarchive'
+2026-11-24T12:13:53.3816806Z [184/298] Creating directories for 'libarchive'
+2026-11-24T12:13:53.8936982Z [185/298] Performing check-git step for 'angle-headers'
+2026-11-24T12:13:54.1179447Z [186/298] Deleting build directory of aom package after install
+2026-11-24T12:13:54.1995148Z [187/298] Creating directories for 'angle-headers'
+2026-11-24T12:13:54.5467864Z [188/298] Deleting build directory of libopenmpt package after install
+2026-11-24T12:13:54.5550467Z [189/298] Performing download step (git clone) for 'mujs'
+2026-11-24T12:13:54.9177041Z [190/298] Performing check-git step for 'ffmpeg'
+2026-11-24T12:13:55.2376444Z [191/298] Creating directories for 'ffmpeg'
+2026-11-24T12:13:55.3646239Z [192/298] Deleting build directory of libaribcaption package after install
+2026-11-24T12:13:55.5986374Z [193/298] Completed 'libvpx'
+2026-11-24T12:13:55.6845772Z [194/298] Completed 'xz'
+2026-11-24T12:13:55.7209135Z [195/298] Completed 'libbluray'
+2026-11-24T12:13:56.0406285Z [196/298] Completed 'libass'
+2026-11-24T12:13:56.0616163Z [197/298] Completed 'aom'
+2026-11-24T12:13:56.2085858Z [198/298] Completed 'libwebp'
+2026-11-24T12:13:56.2476044Z [199/298] Completed 'dav1d'
+2026-11-24T12:13:56.5039621Z [200/298] Performing download step (git clone) for 'libarchive'
+2026-11-24T12:13:56.6078326Z [201/298] Performing download step (git clone) for 'angle-headers'
+2026-11-24T12:13:56.7643852Z [202/298] No update step for 'mujs'
+2026-11-24T12:13:56.8136160Z [203/298] Performing write-head step for 'mujs'
+2026-11-24T12:13:57.0981218Z [204/298] Completed 'libaribcaption'
+2026-11-24T12:13:57.1366132Z [205/298] Completed 'libopenmpt'
+2026-11-24T12:13:57.3506380Z [206/298] Performing download step (git clone) for 'ffmpeg'
+2026-11-24T12:13:57.3699310Z [207/298] No update step for 'angle-headers'
+2026-11-24T12:13:57.6196381Z [208/298] Performing write-head step for 'angle-headers'
+2026-11-24T12:13:57.7626380Z [209/298] No patch step for 'angle-headers'
+2026-11-24T12:13:57.7718521Z [210/298] Performing patch step for 'mujs'
+2026-11-24T12:13:57.7719200Z Applying: Add .exe to binary name
+2026-11-24T12:13:57.8516144Z [211/298] No configure step for 'subrandr'
+2026-11-24T12:13:58.0439580Z [212/298] No configure step for 'mujs'
+2026-11-24T12:13:58.0558767Z [213/298] No configure step for 'angle-headers'
+2026-11-24T12:14:17.2686102Z [214/298] Performing build step for 'openssl'
+2026-11-24T12:14:26.1476210Z [215/298] Performing install step for 'openssl'
+2026-11-24T12:14:27.5596818Z [216/298] Deleting build directory of openssl package after install
+2026-11-24T12:14:27.7676101Z [217/298] Completed 'openssl'
+2026-11-24T12:14:35.8288603Z [218/298] Performing build step for 'mujs'
+2026-11-24T12:14:36.8090002Z [219/298] Performing build step for 'shaderc'
+2026-11-24T12:14:37.5196282Z [220/298] Manually installing
+2026-11-24T12:14:37.5990936Z [221/298] No install step for 'shaderc'
+2026-11-24T12:14:38.7144325Z [222/298] Deleting build directory of shaderc package after install
+2026-11-24T12:14:39.0446374Z [223/298] Completed 'shaderc'
+2026-11-24T12:14:39.1377362Z [224/298] No update step for 'libplacebo'
+2026-11-24T12:14:39.3077420Z [225/298] Performing write-head step for 'libplacebo'
+2026-11-24T12:14:39.5681419Z [226/298] Performing force-meson-configure step for 'libplacebo'
+2026-11-24T12:14:39.7438525Z [227/298] No patch step for 'libplacebo'
+2026-11-24T12:15:04.4197162Z [228/298] Performing configure step for 'libplacebo'
+2026-11-24T12:15:21.9488345Z [229/298] Performing configure step for 'libssh'
+2026-11-24T12:16:04.1186420Z [230/298] Performing build step for 'libplacebo'
+2026-11-24T12:16:08.6750510Z [231/298] Performing install step for 'libplacebo'
+2026-11-24T12:16:09.3706218Z [232/298] Deleting build directory of libplacebo package after install
+2026-11-24T12:16:09.6718334Z [233/298] Completed 'libplacebo'
+2026-11-24T12:16:09.9355882Z [234/298] No update step for 'libarchive'
+2026-11-24T12:16:10.2828175Z [235/298] Performing write-head step for 'libarchive'
+2026-11-24T12:16:10.4269511Z [236/298] No patch step for 'libarchive'
+2026-11-24T12:16:15.3299198Z [237/298] Performing build step for 'libssh'
+2026-11-24T12:16:15.7459720Z [238/298] Performing install step for 'libssh'
+2026-11-24T12:16:16.8640582Z [239/298] Deleting build directory of libssh package after install
+2026-11-24T12:16:17.0910414Z [240/298] Completed 'libssh'
+2026-11-24T12:16:17.2499733Z [241/298] No build step for 'angle-headers'
+2026-11-24T12:16:18.5571091Z [242/298] Performing install step for 'mujs'
+2026-11-24T12:16:18.8470340Z [243/298] Performing install step for 'angle-headers'
+2026-11-24T12:16:19.0069934Z [244/298] Delete build dir
+2026-11-24T12:16:19.4862569Z [245/298] Deleting build directory of angle-headers package after install
+2026-11-24T12:16:19.7848512Z [246/298] Deleting build directory of mujs package after install
+2026-11-24T12:16:20.2018528Z [247/298] Performing check-git step for 'mpv'
+2026-11-24T12:16:20.4478319Z [248/298] Creating directories for 'mpv'
+2026-11-24T12:16:20.6588739Z [249/298] Completed 'angle-headers'
+2026-11-24T12:16:20.8851772Z [250/298] Completed 'mujs'
+2026-11-24T12:16:21.1858468Z [251/298] Performing download step (git clone) for 'mpv'
+2026-11-24T12:16:21.9668100Z [252/298] Performing configure step for 'ngtcp2'
+2026-11-24T12:16:35.1280328Z [253/298] Performing build step for 'subrandr'
+2026-11-24T12:16:35.2956487Z [254/298] No install step for 'subrandr'
+2026-11-24T12:16:35.9497248Z [255/298] Deleting build directory of subrandr package after install
+2026-11-24T12:16:36.2140385Z [256/298] Completed 'subrandr'
+2026-11-24T12:16:39.2820858Z [257/298] Performing build step for 'openal-soft'
+2026-11-24T12:16:39.9404124Z [258/298] Performing build step for 'ngtcp2'
+2026-11-24T12:16:39.9840011Z [259/298] Performing install step for 'openal-soft'
+2026-11-24T12:16:40.0608394Z [260/298] Performing install step for 'ngtcp2'
+2026-11-24T12:16:40.4428881Z [261/298] Deleting build directory of ngtcp2 package after install
+2026-11-24T12:16:40.5348546Z [262/298] Deleting build directory of openal-soft package after install
+2026-11-24T12:16:40.5668663Z [263/298] Completed 'ngtcp2'
+2026-11-24T12:16:40.7318885Z [264/298] Completed 'openal-soft'
+2026-11-24T12:16:57.1355750Z [265/298] Performing configure step for 'curl'
+2026-11-24T12:18:04.9848703Z [266/298] Performing build step for 'libjxl'
+2026-11-24T12:18:05.3779924Z [267/298] Performing install step for 'libjxl'
+2026-11-24T12:18:06.1617513Z [268/298] Deleting build directory of libjxl package after install
+2026-11-24T12:18:06.2550209Z [269/298] Completed 'libjxl'
+2026-11-24T12:18:06.3189524Z [270/298] No update step for 'ffmpeg'
+2026-11-24T12:18:06.3698658Z [271/298] Performing write-head step for 'ffmpeg'
+2026-11-24T12:18:06.4488445Z [272/298] No patch step for 'ffmpeg'
+2026-11-24T12:18:31.7466098Z [273/298] Performing build step for 'curl'
+2026-11-24T12:18:31.8532125Z [274/298] Performing install step for 'curl'
+2026-11-24T12:18:32.2953505Z [275/298] Deleting build directory of curl package after install
+2026-11-24T12:18:32.3466114Z [276/298] Completed 'curl'
+2026-11-24T12:18:43.8427337Z [277/298] Performing configure step for 'libarchive'
+2026-11-24T12:19:11.5139682Z [278/298] Performing build step for 'libarchive'
+2026-11-24T12:19:11.6539882Z [279/298] Performing install step for 'libarchive'
+2026-11-24T12:19:11.8652210Z [280/298] Deleting build directory of libarchive package after install
+2026-11-24T12:19:11.8937186Z [281/298] Completed 'libarchive'
+2026-11-24T12:19:45.0236307Z [282/298] Performing configure step for 'ffmpeg'
+2026-11-24T12:25:30.8159824Z [283/298] Performing build step for 'ffmpeg'
+2026-11-24T12:25:31.3756878Z [284/298] Performing install step for 'ffmpeg'
+2026-11-24T12:25:32.3495084Z [285/298] Deleting build directory of ffmpeg package after install
+2026-11-24T12:25:32.3723499Z [286/298] Completed 'ffmpeg'
+2026-11-24T12:25:32.3928383Z [287/298] No update step for 'mpv'
+2026-11-24T12:25:32.3988718Z [288/298] Performing force-meson-configure step for 'mpv'
+2026-11-24T12:25:32.4140268Z [289/298] Performing write-head step for 'mpv'
+2026-11-24T12:25:32.4140676Z [290/298] No patch step for 'mpv'
+2026-11-24T12:25:37.0723458Z [291/298] Performing configure step for 'mpv'
+2026-11-24T12:28:48.4825473Z [292/298] Performing build step for 'mpv'
+2026-11-24T12:28:48.4973190Z [293/298] No install step for 'mpv'
+2026-11-24T12:28:48.4973576Z [294/298] Stripping mpv binaries
+2026-11-24T12:28:48.5707468Z [295/298] Copying mpv binaries and manual
+2026-11-24T12:28:48.6072972Z [296/298] Moving mpv package folder
+2026-11-24T12:28:48.7696216Z [297/298] Deleting build directory of mpv package after install
+2026-11-24T12:28:48.7903770Z [298/298] Completed 'mpv'
+2026-11-24T12:28:48.7914819Z ++ find /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64 -maxdepth 1 -type d -name 'mpv*x86_64*' -print -quit
+2026-11-24T12:28:48.7932740Z Successfully compiled 64-bit. Continue
+2026-11-24T12:28:48.7934607Z + '[' -n /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5 ']'
+2026-11-24T12:28:48.7935119Z + echo 'Successfully compiled 64-bit. Continue'
+2026-11-24T12:28:48.7935514Z + ninja -C /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64 cargo-clean
+2026-11-24T12:28:48.7946512Z ninja: Entering directory `/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64'
+2026-11-24T12:28:48.8079487Z [0/1] cd /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/packages && /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/exec LD_PRELOAD= cargo install --git https://github.com/matthiaskrgr/cargo-cache.git --no-default-features --features ci-autoclean cargo-cache && /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/exec cargo-cache && du -sh /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup
+2026-11-24T12:28:48.8182739Z warning: `/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup/.cargo/config` is deprecated in favor of `config.toml`
+2026-11-24T12:28:48.8183071Z   |
+2026-11-24T12:28:48.8183327Z   = help: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
+2026-11-24T12:28:48.8227360Z warning: `/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup/.cargo/config` is deprecated in favor of `config.toml`
+2026-11-24T12:28:48.8227759Z   |
+2026-11-24T12:28:48.8227968Z   = help: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
+2026-11-24T12:28:48.8321680Z     Updating git repository `https://github.com/matthiaskrgr/cargo-cache.git`
+2026-11-24T12:28:49.0269362Z      Ignored package `cargo-cache v0.8.3 (https://github.com/matthiaskrgr/cargo-cache.git#2f4497be)` is already installed, use --force to override
+2026-11-24T12:28:49.0332156Z cargo-cache: running "cargo cache --autoclean"
+2026-11-24T12:28:49.5359300Z 1.4G	/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/install_rustup
+2026-11-24T12:28:49.5371019Z + zip 64 x86_64
+2026-11-24T12:28:49.5371348Z + local bit=64
+2026-11-24T12:28:49.5371690Z + local arch=x86_64
+2026-11-24T12:28:49.5372017Z + local x86_64_level=
+2026-11-24T12:28:49.5372769Z + mv /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5 /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/release
+2026-11-24T12:28:49.5391537Z + '[' true '!=' true ']'
+2026-11-24T12:28:49.5392119Z + cd /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/release
+2026-11-24T12:28:49.5392512Z + for dir in ./mpv*$arch$x86_64_level*
+2026-11-24T12:28:49.5392737Z + '[' -d ./mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5 ']'
+2026-11-24T12:28:49.5395653Z + 7z a -m0=lzma2 -mx=9 -ms=on ./mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z ./mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5/include ./mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5/libmpv-2.dll ./mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5/libmpv.dll.a '-x!*.7z'
+2026-11-24T12:29:10.1981536Z 
+2026-11-24T12:29:10.1982247Z 7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+2026-11-24T12:29:10.1982552Z  64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+2026-11-24T12:29:10.1982694Z 
+2026-11-24T12:29:10.1982757Z Scanning the drive:
+2026-11-24T12:29:10.1982924Z 2 folders, 6 files, 103076859 bytes (99 MiB)
+2026-11-24T12:29:10.1983044Z 
+2026-11-24T12:29:10.1983167Z Creating archive: ./mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z
+2026-11-24T12:29:10.1983326Z 
+2026-11-24T12:29:10.1983438Z Add new data to archive: 2 folders, 6 files, 103076859 bytes (99 MiB)
+2026-11-24T12:29:10.1983967Z 
+2026-11-24T12:29:10.1983970Z 
+2026-11-24T12:29:10.1984032Z Files read from disk: 6
+2026-11-24T12:29:10.1984196Z Archive size: 29401961 bytes (29 MiB)
+2026-11-24T12:29:10.1985047Z Everything is Ok
+2026-11-24T12:29:10.1992259Z + rm -rf ./mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5
+2026-11-24T12:29:10.2064210Z + cd ..
+2026-11-24T12:29:10.2064868Z + sudo rm -rf '/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/mpv-*'
+2026-11-24T12:29:10.2181669Z + sudo chmod -R a+rwx /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64
+2026-11-24T12:29:10.5792951Z + rm -rf ./release/mpv-packaging-master
+2026-11-24T12:29:10.5930021Z ##[group]Run sudo 7z a logs.7z $(find mpv-winbuild-cmake/build64 -type f -iname "*-*.log" -or -wholename "*/ffbuild/config.log")
+2026-11-24T12:29:10.5930510Z [36;1msudo 7z a logs.7z $(find mpv-winbuild-cmake/build64 -type f -iname "*-*.log" -or -wholename "*/ffbuild/config.log")[0m
+2026-11-24T12:29:10.5932376Z shell: sh -e {0}
+2026-11-24T12:29:10.5932510Z env:
+2026-11-24T12:29:10.5932656Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:29:10.5932837Z   short_time: 2026-11-24
+2026-11-24T12:29:10.5932990Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:10.5933161Z   toolchain_restore_key: 
+2026-11-24T12:29:10.5933480Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:29:10.5933708Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:29:10.5933904Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:10.5934064Z   restore_suffix: 
+2026-11-24T12:29:10.5934301Z   setup-ccache-action_found-cache-key: ccache-build64-clang_1795451456285
+2026-11-24T12:29:10.5934700Z   ccache_symlinks_path: /usr/lib/ccache
+2026-11-24T12:29:10.5934871Z ##[endgroup]
+2026-11-24T12:29:11.2486873Z 
+2026-11-24T12:29:11.2487594Z 7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+2026-11-24T12:29:11.2487924Z  64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+2026-11-24T12:29:11.2488068Z 
+2026-11-24T12:29:11.2488131Z Scanning the drive:
+2026-11-24T12:29:11.2488289Z 1259 files, 14699280 bytes (15 MiB)
+2026-11-24T12:29:11.2488405Z 
+2026-11-24T12:29:11.2488473Z Creating archive: logs.7z
+2026-11-24T12:29:11.2488572Z 
+2026-11-24T12:29:11.2488677Z Add new data to archive: 1259 files, 14699280 bytes (15 MiB)
+2026-11-24T12:29:11.2488858Z 
+2026-11-24T12:29:11.2488861Z 
+2026-11-24T12:29:11.2488932Z Files read from disk: 442
+2026-11-24T12:29:11.2489097Z Archive size: 341846 bytes (334 KiB)
+2026-11-24T12:29:11.2492984Z Everything is Ok
+2026-11-24T12:29:11.2606375Z ##[group]Run actions/upload-artifact@v7
+2026-11-24T12:29:11.2606574Z with:
+2026-11-24T12:29:11.2606727Z   name: 64-lgpl_logs
+2026-11-24T12:29:11.2606887Z   path: logs.7z
+2026-11-24T12:29:11.2607073Z   if-no-files-found: warn
+2026-11-24T12:29:11.2607279Z   compression-level: 6
+2026-11-24T12:29:11.2607482Z   overwrite: false
+2026-11-24T12:29:11.2607679Z   include-hidden-files: false
+2026-11-24T12:29:11.2607909Z   archive: true
+2026-11-24T12:29:11.2608086Z env:
+2026-11-24T12:29:11.2608284Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:29:11.2608519Z   short_time: 2026-11-24
+2026-11-24T12:29:11.2608727Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:11.2608957Z   toolchain_restore_key: 
+2026-11-24T12:29:11.2609200Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:29:11.2609522Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:29:11.2609770Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:11.2610032Z   restore_suffix: 
+2026-11-24T12:29:11.2610315Z   setup-ccache-action_found-cache-key: ccache-build64-clang_1795451456285
+2026-11-24T12:29:11.2610620Z   ccache_symlinks_path: /usr/lib/ccache
+2026-11-24T12:29:11.2610839Z ##[endgroup]
+2026-11-24T12:29:11.2614801Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:11.4515098Z With the provided path, there will be 1 file uploaded
+2026-11-24T12:29:11.4515645Z Artifact name is valid!
+2026-11-24T12:29:11.4515888Z Root directory input is valid!
+2026-11-24T12:29:11.8154162Z Uploading artifact: 64-lgpl_logs.zip
+2026-11-24T12:29:11.8179998Z Beginning upload of artifact content to blob storage
+2026-11-24T12:29:12.4519869Z Uploaded bytes 342079
+2026-11-24T12:29:12.5301425Z Finished uploading artifact content to blob storage!
+2026-11-24T12:29:12.5301995Z SHA256 digest of uploaded artifact is 1e860acd0b719e6d51ff7203c0b56126fd92c85ed31f7c05122aa5fe91cba733
+2026-11-24T12:29:12.5302498Z Finalizing artifact upload
+2026-11-24T12:29:13.1084626Z Artifact 64-lgpl_logs successfully finalized. Artifact ID 14918839292
+2026-11-24T12:29:13.1085984Z Artifact 64-lgpl_logs has been successfully uploaded! Final size is 342079 bytes. Artifact ID is 14918839292
+2026-11-24T12:29:13.1088790Z Artifact download URL: https://github.com/zhongfly/mpv-winbuild/actions/runs/45389381112/artifacts/14918839292
+2026-11-24T12:29:13.1282028Z ##[group]Run actions/github-script@v9
+2026-11-24T12:29:13.1282353Z with:
+2026-11-24T12:29:13.1285422Z   script: const path = require('path');
+const types = ["mpv-debug", "mpv-dev", "mpv"];
+const lgpl = true ? "-lgpl" : "";
+let arch="";
+switch ( "64" ) {
+  case "32":
+    arch = "i686";
+    break;
+  case "64":
+    arch = "x86_64";
+    break;
+  case "64-v3":
+    arch = "x86_64-v3";
+    break;
+  case "aarch64":
+    arch = "aarch64";
+    break;
+}
+for (let type of types) {
+  const globber = await glob.create(`mpv-winbuild-cmake/release/${type}${lgpl}-${arch}-*.7z`);
+  const files = await globber.glob();
+  if ( files.length > 0 ) {
+    const file = files[0];
+    core.exportVariable( `${type}_path`, file );
+  }
+}
+
+let { stdout: ffmpeg_hash } = await exec.getExecOutput("git -C mpv-winbuild-cmake/src_packages/ffmpeg rev-parse --short HEAD");
+ffmpeg_hash = ffmpeg_hash.trim();
+const ffmpeg_name = `ffmpeg${lgpl}-${arch}-git-${ffmpeg_hash}`;
+core.exportVariable( 'ffmpeg_name', ffmpeg_name );
+const globber = await glob.create(`./mpv-winbuild-cmake/build64/**/ffmpeg.exe`);
+const ffmpeg_path = (await globber.glob())[0]
+await exec.exec(`7z a -m0=lzma2 -mx=9 -ms=on mpv-winbuild-cmake/release/${ffmpeg_name}.7z ${ffmpeg_path}`)
+
+2026-11-24T12:29:13.1290687Z   github-token: ***
+2026-11-24T12:29:13.1290936Z   debug: false
+2026-11-24T12:29:13.1291183Z   user-agent: actions/github-script
+2026-11-24T12:29:13.1291484Z   result-encoding: json
+2026-11-24T12:29:13.1291716Z   retries: 0
+2026-11-24T12:29:13.1291981Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-11-24T12:29:13.1292272Z env:
+2026-11-24T12:29:13.1292503Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:29:13.1292868Z   short_time: 2026-11-24
+2026-11-24T12:29:13.1293122Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:13.1293402Z   toolchain_restore_key: 
+2026-11-24T12:29:13.1293711Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:29:13.1294087Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:29:13.1294573Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:13.1294842Z   restore_suffix: 
+2026-11-24T12:29:13.1295184Z   setup-ccache-action_found-cache-key: ccache-build64-clang_1795451456285
+2026-11-24T12:29:13.1295587Z   ccache_symlinks_path: /usr/lib/ccache
+2026-11-24T12:29:13.1295866Z ##[endgroup]
+2026-11-24T12:29:13.1303942Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:13.2820414Z [command]/usr/sbin/git -C mpv-winbuild-cmake/src_packages/ffmpeg rev-parse --short HEAD
+2026-11-24T12:29:13.2896003Z 9ec5cf1aa
+2026-11-24T12:29:14.8135359Z [command]/usr/sbin/7z a -m0=lzma2 -mx=9 -ms=on mpv-winbuild-cmake/release/ffmpeg-lgpl-x86_64-git-9ec5cf1aa.7z /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/build64/install/x86_64-w64-mingw32/bin/ffmpeg.exe
+2026-11-24T12:29:32.9054630Z 
+2026-11-24T12:29:32.9055420Z 7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+2026-11-24T12:29:32.9055914Z  64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+2026-11-24T12:29:32.9056129Z 
+2026-11-24T12:29:32.9056223Z Scanning the drive:
+2026-11-24T12:29:32.9056449Z 1 file, 92448256 bytes (89 MiB)
+2026-11-24T12:29:32.9056621Z 
+2026-11-24T12:29:32.9056844Z Creating archive: mpv-winbuild-cmake/release/ffmpeg-lgpl-x86_64-git-9ec5cf1aa.7z
+2026-11-24T12:29:32.9057152Z 
+2026-11-24T12:29:32.9057285Z Add new data to archive: 1 file, 92448256 bytes (89 MiB)
+2026-11-24T12:29:32.9057480Z 
+2026-11-24T12:29:32.9057483Z 
+2026-11-24T12:29:32.9057573Z Files read from disk: 1
+2026-11-24T12:29:32.9057798Z Archive size: 26108276 bytes (25 MiB)
+2026-11-24T12:29:32.9058042Z Everything is Ok
+2026-11-24T12:29:32.9339671Z ##[group]Run actions/upload-artifact@v7
+2026-11-24T12:29:32.9339862Z with:
+2026-11-24T12:29:32.9340127Z   path: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/release/mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z
+2026-11-24T12:29:32.9340423Z   archive: false
+2026-11-24T12:29:32.9340560Z   name: artifact
+2026-11-24T12:29:32.9340701Z   if-no-files-found: warn
+2026-11-24T12:29:32.9340860Z   compression-level: 6
+2026-11-24T12:29:32.9341005Z   overwrite: false
+2026-11-24T12:29:32.9341151Z   include-hidden-files: false
+2026-11-24T12:29:32.9341312Z env:
+2026-11-24T12:29:32.9341458Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:29:32.9341646Z   short_time: 2026-11-24
+2026-11-24T12:29:32.9341954Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:32.9342129Z   toolchain_restore_key: 
+2026-11-24T12:29:32.9342319Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:29:32.9342560Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:29:32.9342783Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:32.9342949Z   restore_suffix: 
+2026-11-24T12:29:32.9343152Z   setup-ccache-action_found-cache-key: ccache-build64-clang_1795451456285
+2026-11-24T12:29:32.9343391Z   ccache_symlinks_path: /usr/lib/ccache
+2026-11-24T12:29:32.9343700Z   mpv-dev_path: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/release/mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z
+2026-11-24T12:29:32.9344024Z   ffmpeg_name: ffmpeg-lgpl-x86_64-git-9ec5cf1aa
+2026-11-24T12:29:32.9344212Z ##[endgroup]
+2026-11-24T12:29:32.9347036Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:33.1144909Z With the provided path, there will be 1 file uploaded
+2026-11-24T12:29:33.1185271Z Artifact name is valid!
+2026-11-24T12:29:33.1185650Z Root directory input is valid!
+2026-11-24T12:29:33.4933638Z Uploading artifact: mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z
+2026-11-24T12:29:33.4957636Z Beginning upload of artifact content to blob storage
+2026-11-24T12:29:34.4874984Z Uploaded bytes 8388608
+2026-11-24T12:29:34.5004536Z Uploaded bytes 16777216
+2026-11-24T12:29:34.5217218Z Uploaded bytes 25165824
+2026-11-24T12:29:34.7156319Z Uploaded bytes 29401961
+2026-11-24T12:29:34.7934265Z Finished uploading artifact content to blob storage!
+2026-11-24T12:29:34.7948144Z SHA256 digest of uploaded artifact is 9fbf5d6df03b914fa211f884685cf072b989840c0084f9dddcd33164de8e03f0
+2026-11-24T12:29:34.7948606Z Finalizing artifact upload
+2026-11-24T12:29:35.3178066Z Artifact mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z successfully finalized. Artifact ID 14919652939
+2026-11-24T12:29:35.3185956Z Artifact artifact has been successfully uploaded! Final size is 29401961 bytes. Artifact ID is 14919652939
+2026-11-24T12:29:35.3186474Z Artifact download URL: https://github.com/zhongfly/mpv-winbuild/actions/runs/45389381112/artifacts/14919652939
+2026-11-24T12:29:35.3406770Z ##[group]Run actions/upload-artifact@v7
+2026-11-24T12:29:35.3407065Z with:
+2026-11-24T12:29:35.3407269Z   path: mpv-winbuild-cmake/release/ffmpeg-lgpl-x86_64-git-9ec5cf1aa.7z
+2026-11-24T12:29:35.3407492Z   archive: false
+2026-11-24T12:29:35.3407633Z   name: artifact
+2026-11-24T12:29:35.3407776Z   if-no-files-found: warn
+2026-11-24T12:29:35.3407936Z   compression-level: 6
+2026-11-24T12:29:35.3408180Z   overwrite: false
+2026-11-24T12:29:35.3408415Z   include-hidden-files: false
+2026-11-24T12:29:35.3408768Z env:
+2026-11-24T12:29:35.3409093Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:29:35.3409381Z   short_time: 2026-11-24
+2026-11-24T12:29:35.3423295Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:35.3423524Z   toolchain_restore_key: 
+2026-11-24T12:29:35.3423721Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:29:35.3423958Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:29:35.3424184Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:35.3424351Z   restore_suffix: 
+2026-11-24T12:29:35.3424711Z   setup-ccache-action_found-cache-key: ccache-build64-clang_1795451456285
+2026-11-24T12:29:35.3424950Z   ccache_symlinks_path: /usr/lib/ccache
+2026-11-24T12:29:35.3425273Z   mpv-dev_path: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/release/mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z
+2026-11-24T12:29:35.3425598Z   ffmpeg_name: ffmpeg-lgpl-x86_64-git-9ec5cf1aa
+2026-11-24T12:29:35.3425783Z ##[endgroup]
+2026-11-24T12:29:35.3428468Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:35.5186902Z With the provided path, there will be 1 file uploaded
+2026-11-24T12:29:35.5190642Z Artifact name is valid!
+2026-11-24T12:29:35.5190991Z Root directory input is valid!
+2026-11-24T12:29:35.9290235Z Uploading artifact: ffmpeg-lgpl-x86_64-git-9ec5cf1aa.7z
+2026-11-24T12:29:35.9313500Z Beginning upload of artifact content to blob storage
+2026-11-24T12:29:36.9266413Z Uploaded bytes 8388608
+2026-11-24T12:29:36.9269593Z Uploaded bytes 16777216
+2026-11-24T12:29:36.9654617Z Uploaded bytes 25165824
+2026-11-24T12:29:37.0678497Z Uploaded bytes 26108276
+2026-11-24T12:29:37.1457899Z Finished uploading artifact content to blob storage!
+2026-11-24T12:29:37.1458316Z SHA256 digest of uploaded artifact is d5367f4d3838f49a07ca616f81aaaa55eef2d0becaa36ad4e2a5e3f20ae70f27
+2026-11-24T12:29:37.1458634Z Finalizing artifact upload
+2026-11-24T12:29:37.7169392Z Artifact ffmpeg-lgpl-x86_64-git-9ec5cf1aa.7z successfully finalized. Artifact ID 14918789538
+2026-11-24T12:29:37.7170086Z Artifact artifact has been successfully uploaded! Final size is 26108276 bytes. Artifact ID is 14918789538
+2026-11-24T12:29:37.7172944Z Artifact download URL: https://github.com/zhongfly/mpv-winbuild/actions/runs/45389381112/artifacts/14918789538
+2026-11-24T12:29:37.7430287Z ##[group]Run actions/github-script@v9
+2026-11-24T12:29:37.7430591Z with:
+2026-11-24T12:29:37.7442257Z   script: const path = require('path');
+const { readdirSync,existsSync } = require('fs');
+const myExec = async (command, args = null) => await exec.getExecOutput(command,args,{silent: true}).then(result => result.stdout.trim()).catch(err => '');
+
+const upstreamDir = path.resolve("mpv-winbuild-cmake");
+const workdir = path.resolve(upstreamDir,"src_packages");
+const isGitSync = dirname => existsSync(path.join(workdir, dirname, '.git'));
+
+const getGithubUrl = (hash,remote) => remote.replace(/\.git$/,"") + `/commit/${hash}`;
+const getGitlabUrl = (hash,remote) => remote.replace(/\.git$/,"") + `/-/commit/${hash}`;
+const getBitbucketUrl = (hash,remote) => remote.replace(/\.git$/,"") + `/commits/${hash}`;
+const getGoogleSourceUrl = (hash,remote) => remote + `/+/${hash}`;            
+const gethGitVideolanUrl = (hash,remote) => remote.replace(/\/git\//,"/?p=") + `;a=commit;h=${hash}`;
+const getCgitUrl = (hash,remote) => remote + `/commit/?id=${hash}`;
+const getCodebergUrl = (hash,remote) => remote.replace(/\.git$/,"") + `/commit/${hash}`;
+function getCommitUrl(hash,remote) {
+    let url = "";
+    switch (true) {
+      case /github\.com/.test(remote):
+        url = getGithubUrl(hash,remote);
+        break;
+      case /(gitlab\.com|code\.videolan\.org|gitlab\.(gnome|freedesktop)\.org)/.test(remote):
+        url = getGitlabUrl(hash,remote);
+        break;
+      case /bitbucket\.org/.test(remote):
+        url = getBitbucketUrl(hash,remote);
+        break;
+      case /googlesource\.com/.test(remote):
+        url = getGoogleSourceUrl(hash,remote);
+        break;
+      case /git\.videolan\.org/.test(remote):
+        url = gethGitVideolanUrl(hash,remote);
+        break;
+      case /git\.libssh\.org/.test(remote):
+        url = getCgitUrl(hash,remote);
+        break;
+      case /codeberg\.org/.test(remote):
+        url = getCodebergUrl(hash,remote);
+        break;
+      default:
+        url = remote;
+        break;
+    }
+    return url;
+}
+async function repo_info(dir){
+  let local_hash = await myExec(`git -C ${dir} rev-parse --short=7 HEAD`);
+  let remote_branch = await myExec(`git -C ${dir} rev-parse --abbrev-ref HEAD@{upstream}`);
+  let remote_hash = await myExec(`git -C ${dir} rev-parse ${remote_branch}`);
+  let status = await myExec(`git -C ${dir} status -sb`).then(s => s.split("\n",1)[0].replace(/^## */,""));
+  let remote = await myExec(`git -C ${dir} config --get remote.origin.url`);
+  return [local_hash, remote_hash, status, remote]
+}
+
+async function generateGitInfoTable(targetDir){
+  const dirs = readdirSync(targetDir, { withFileTypes: true })
+    .filter(dirent => dirent.isDirectory() && isGitSync(dirent.name) )
+    .map(dirent => path.join(targetDir, dirent.name));
+  let info_table = [[{data: 'Package', header: true}, {data: 'Local commit', header: true}, {data: 'Status', header: true}, {data: 'Remote commit', header: true}]];
+  for (let dir of dirs) {
+    [local_hash, remote_hash, status, remote] = await repo_info(dir)
+    let url = getCommitUrl(remote_hash, remote);
+    let package_name = path.basename(dir);
+    info_table.push([package_name, local_hash, status, `<a href="${url}">${remote_hash.slice(0,10)}</a>`]);
+  }
+  return info_table;
+}
+
+await core.summary.clear();
+let packages_table = await generateGitInfoTable(workdir);
+packages_table = core.summary.addTable(packages_table).stringify();
+await core.summary.clear();
+
+[upstream_local_hash, upstream_remote_hash, upstream_status, upstream_remote] = await repo_info(upstreamDir)
+const upstream_url = getCommitUrl(upstream_remote_hash, upstream_remote);
+
+const exec_path = path.join(upstreamDir,'build64','exec');
+const compiler_version = (await myExec(`${exec_path}`,["cross-gcc","--version","||","clang","--version"])).split('\n')[0];
+const rust_versions = await Promise.all(['rustc', 'cargo', 'rustup'].map(async tool =>
+  (await myExec(exec_path, [tool, '--version', '--verbose']))
+));
+           
+core.summary
+  .addRaw(`mpv-winbuild-cmake: ${upstream_status} (remote:<a href="${upstream_url}">${upstream_remote_hash.slice(0,10)}</a>)`,true)
+  .addHeading('Compiler', 2)
+  .addRaw(compiler_version,true)
+  .addHeading('Rust versions', 2)
+  .addCodeBlock(rust_versions.join('\n'));
+const patch_note = ``;
+if (patch_note) {
+  core.summary.addHeading('Merged Prs');
+  core.summary.addList(patch_note.replace(/- \[(?<pr>#\d+)\]\((?<url>.*)\)/g,"<a href='$<url>'>$<pr></a>").replace(/`(?<code>[^`]+)`/g, '<code>$<code></code>').split('\n'));
+}
+await core.summary.addDetails('Packages Version',packages_table).write();
+
+2026-11-24T12:29:37.7456489Z   github-token: ***
+2026-11-24T12:29:37.7456753Z   debug: false
+2026-11-24T12:29:37.7456992Z   user-agent: actions/github-script
+2026-11-24T12:29:37.7457277Z   result-encoding: json
+2026-11-24T12:29:37.7457519Z   retries: 0
+2026-11-24T12:29:37.7457778Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-11-24T12:29:37.7458102Z env:
+2026-11-24T12:29:37.7458346Z   sha: 35efcf53d59470b3941e61a50c8a3133035a093d
+2026-11-24T12:29:37.7458656Z   short_time: 2026-11-24
+2026-11-24T12:29:37.7458916Z   cache_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:37.7459213Z   toolchain_restore_key: 
+2026-11-24T12:29:37.7459521Z   build_restore_key: clang-build64-2026-11-23-45211526734-1
+2026-11-24T12:29:37.7459907Z   build_save_key: clang-build64-2026-11-24-45389381112-1
+2026-11-24T12:29:37.7460229Z   key_suffix: 2026-11-24-45389381112-1
+2026-11-24T12:29:37.7460501Z   restore_suffix: 
+2026-11-24T12:29:37.7460840Z   setup-ccache-action_found-cache-key: ccache-build64-clang_1795451456285
+2026-11-24T12:29:37.7461236Z   ccache_symlinks_path: /usr/lib/ccache
+2026-11-24T12:29:37.7461754Z   mpv-dev_path: /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/release/mpv-dev-lgpl-x86_64-20261124-git-35efcf53d5.7z
+2026-11-24T12:29:37.7462289Z   ffmpeg_name: ffmpeg-lgpl-x86_64-git-9ec5cf1aa
+2026-11-24T12:29:37.7462589Z ##[endgroup]
+2026-11-24T12:29:37.7480082Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:40.7652589Z Post job cleanup.
+2026-11-24T12:29:40.7657172Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:41.0015205Z [command]/usr/sbin/ccache --show-stats --verbose --verbose
+2026-11-24T12:29:41.0187269Z Cache directory:                          /home/runner/work/mpv-winbuild/mpv-winbuild/.ccache
+2026-11-24T12:29:41.0187804Z Config file:                              /github/home/.config/ccache/ccache.conf
+2026-11-24T12:29:41.0188174Z Directory config file:
+2026-11-24T12:29:41.0188461Z System config file:                       /etc/ccache.conf
+2026-11-24T12:29:41.0188841Z Stats updated:                            Tue Nov 24 12:26:04 2026
+2026-11-24T12:29:41.0189212Z Stats zeroed:                             Tue Nov 24 12:02:29 2026
+2026-11-24T12:29:41.0190059Z Cacheable calls:                           6319 / 6749 (93.63%)
+2026-11-24T12:29:41.0190485Z   Hits:                                     745 / 6319 (11.79%)
+2026-11-24T12:29:41.0190838Z     Direct:                                 199 /  745 (26.71%)
+2026-11-24T12:29:41.0191153Z     Preprocessed:                           546 /  745 (73.29%)
+2026-11-24T12:29:41.0191386Z   Misses:                                  5574 / 6319 (88.21%)
+2026-11-24T12:29:41.0191622Z Uncacheable calls:                          430 / 6749 ( 6.37%)
+2026-11-24T12:29:41.0191994Z   Autoconf compile/link:                      0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0192360Z   Bad compiler arguments:                     0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0192714Z   Called for linking:                        31 /  430 ( 7.21%)
+2026-11-24T12:29:41.0193106Z   Called for preprocessing:                   8 /  430 ( 1.86%)
+2026-11-24T12:29:41.0193499Z   Ccache disabled:                            0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0193889Z   Compilation failed:                        35 /  430 ( 8.14%)
+2026-11-24T12:29:41.0194268Z   Compiler output file missing:               0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0194777Z   Compiler produced empty output:             0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0195157Z   Compiler produced stdout:                   0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0195525Z   Could not use modules:                      0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0195891Z   Could not use precompiled header:           0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0196263Z   Forced recache:                             0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0196626Z   Multiple source files:                      0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0196965Z   No input file:                            104 /  430 (24.19%)
+2026-11-24T12:29:41.0197192Z   Output to stdout:                           0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0197427Z   Preprocessing failed:                      11 /  430 ( 2.56%)
+2026-11-24T12:29:41.0197684Z   Unsupported code directive:                 0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0197930Z   Unsupported compiler option:              241 /  430 (56.05%)
+2026-11-24T12:29:41.0198174Z   Unsupported environment variable:           0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0198450Z   Unsupported source encoding:                0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0198693Z   Unsupported source language:                0 /  430 ( 0.00%)
+2026-11-24T12:29:41.0198929Z Errors:                                       0 / 6749 ( 0.00%)
+2026-11-24T12:29:41.0199142Z   Compiler check failed:                      0
+2026-11-24T12:29:41.0199360Z   Could not find compiler:                    0
+2026-11-24T12:29:41.0199574Z   Could not read or parse input file:         0
+2026-11-24T12:29:41.0199778Z   Could not write to output file:             0
+2026-11-24T12:29:41.0199993Z   Error hashing extra file:                   0
+2026-11-24T12:29:41.0200201Z   Input file modified during compilation:     0
+2026-11-24T12:29:41.0200410Z   Internal error:                             0
+2026-11-24T12:29:41.0200626Z   Missing cache file:                         0
+2026-11-24T12:29:41.0201178Z Successful lookups:
+2026-11-24T12:29:41.0201375Z   Direct:                                   199 / 6365 ( 3.13%)
+2026-11-24T12:29:41.0201607Z   Preprocessed:                             546 / 6155 ( 8.87%)
+2026-11-24T12:29:41.0201810Z Local storage:
+2026-11-24T12:29:41.0201986Z   Cache size (GB):                          0.5 /  0.5 (99.35%)
+2026-11-24T12:29:41.0202203Z   Files:                                   9831
+2026-11-24T12:29:41.0202399Z   Cleanups:                                1351
+2026-11-24T12:29:41.0202636Z   Hits:                                     745 / 6319 (11.79%)
+2026-11-24T12:29:41.0202851Z   Misses:                                  5574 / 6319 (88.21%)
+2026-11-24T12:29:41.0203071Z   Reads:                                  12906
+2026-11-24T12:29:41.0203272Z   Writes:                                 11499
+2026-11-24T12:29:41.0203587Z Remote storage:
+2026-11-24T12:29:41.0203750Z   Hits:                                       0
+2026-11-24T12:29:41.0203957Z   Misses:                                     0
+2026-11-24T12:29:41.0204150Z   Reads:                                      0
+2026-11-24T12:29:41.0204340Z   Writes:                                     0
+2026-11-24T12:29:41.0204713Z   Errors:                                     0
+2026-11-24T12:29:41.0204911Z   Timeouts:                                   0
+2026-11-24T12:29:41.0205141Z Skip store cache...
+2026-11-24T12:29:41.0419281Z Post job cleanup.
+2026-11-24T12:29:41.0424577Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:41.1837124Z [command]/usr/sbin/git version
+2026-11-24T12:29:41.1893072Z git version 2.56.1
+2026-11-24T12:29:41.1945910Z Copying '/github/home/.gitconfig' to '/__w/_temp/81de1e70-c0e6-47ce-bf00-7891af7827b6/.gitconfig'
+2026-11-24T12:29:41.1955640Z Temporarily overriding HOME='/__w/_temp/81de1e70-c0e6-47ce-bf00-7891af7827b6' before making global git config changes
+2026-11-24T12:29:41.1956811Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-24T12:29:41.1967326Z [command]/usr/sbin/git config --global --add safe.directory /__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake
+2026-11-24T12:29:41.2066598Z Removing SSH command configuration
+2026-11-24T12:29:41.2072185Z [command]/usr/sbin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-24T12:29:41.2129287Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-24T12:29:41.2546948Z Removing HTTP extra header
+2026-11-24T12:29:41.2551303Z [command]/usr/sbin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-24T12:29:41.2589911Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-24T12:29:41.2957319Z Removing includeIf entries pointing to credentials config files
+2026-11-24T12:29:41.2962416Z [command]/usr/sbin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-24T12:29:41.2992881Z includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git.path
+2026-11-24T12:29:41.2993517Z includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git/worktrees/*.path
+2026-11-24T12:29:41.2994025Z includeif.gitdir:/github/workspace/mpv-winbuild-cmake/.git.path
+2026-11-24T12:29:41.2994677Z includeif.gitdir:/github/workspace/mpv-winbuild-cmake/.git/worktrees/*.path
+2026-11-24T12:29:41.2999594Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git.path
+2026-11-24T12:29:41.3026235Z /__w/_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:29:41.3033435Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git.path \/__w\/_temp\/git\-credentials\-5c5a9267\-bdd3\-45c0\-ae57\-582f2285165a\.config
+2026-11-24T12:29:41.3071933Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git/worktrees/*.path
+2026-11-24T12:29:41.3098228Z /__w/_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:29:41.3104099Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/mpv-winbuild-cmake/.git/worktrees/*.path \/__w\/_temp\/git\-credentials\-5c5a9267\-bdd3\-45c0\-ae57\-582f2285165a\.config
+2026-11-24T12:29:41.3138631Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/github/workspace/mpv-winbuild-cmake/.git.path
+2026-11-24T12:29:41.3164166Z /github/runner_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:29:41.3169914Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/github/workspace/mpv-winbuild-cmake/.git.path \/github\/runner_temp\/git\-credentials\-5c5a9267\-bdd3\-45c0\-ae57\-582f2285165a\.config
+2026-11-24T12:29:41.3212706Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/github/workspace/mpv-winbuild-cmake/.git/worktrees/*.path
+2026-11-24T12:29:41.3238647Z /github/runner_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config
+2026-11-24T12:29:41.3244037Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/github/workspace/mpv-winbuild-cmake/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5c5a9267\-bdd3\-45c0\-ae57\-582f2285165a\.config
+2026-11-24T12:29:41.3279757Z [command]/usr/sbin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-24T12:29:41.3609226Z Removing credentials config '/__w/_temp/git-credentials-5c5a9267-bdd3-45c0-ae57-582f2285165a.config'
+2026-11-24T12:29:41.3776508Z Post job cleanup.
+2026-11-24T12:29:41.3781360Z ##[command]/usr/bin/docker exec  4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3 sh -c "cat /etc/*release | grep ^ID"
+2026-11-24T12:29:41.5137819Z [command]/usr/sbin/git version
+2026-11-24T12:29:41.5184041Z git version 2.56.1
+2026-11-24T12:29:41.5206980Z Copying '/github/home/.gitconfig' to '/__w/_temp/6d57a7c1-d7f4-4c0a-893a-bd856c285a6d/.gitconfig'
+2026-11-24T12:29:41.5223354Z Temporarily overriding HOME='/__w/_temp/6d57a7c1-d7f4-4c0a-893a-bd856c285a6d' before making global git config changes
+2026-11-24T12:29:41.5223923Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-24T12:29:41.5227306Z [command]/usr/sbin/git config --global --add safe.directory /__w/mpv-winbuild/mpv-winbuild
+2026-11-24T12:29:41.5272318Z Removing SSH command configuration
+2026-11-24T12:29:41.5276648Z [command]/usr/sbin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-24T12:29:41.5331111Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-24T12:29:41.5728274Z Removing HTTP extra header
+2026-11-24T12:29:41.5732905Z [command]/usr/sbin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-24T12:29:41.5780308Z [command]/usr/sbin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-24T12:29:41.6125698Z Removing includeIf entries pointing to credentials config files
+2026-11-24T12:29:41.6131829Z [command]/usr/sbin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-24T12:29:41.6162678Z includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git.path
+2026-11-24T12:29:41.6163202Z includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git/worktrees/*.path
+2026-11-24T12:29:41.6163607Z includeif.gitdir:/github/workspace/.git.path
+2026-11-24T12:29:41.6163977Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-24T12:29:41.6169138Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git.path
+2026-11-24T12:29:41.6197038Z /__w/_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:29:41.6204623Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git.path \/__w\/_temp\/git\-credentials\-b35a9e10\-4058\-4fba\-b62e\-15768a0b6b54\.config
+2026-11-24T12:29:41.6242882Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git/worktrees/*.path
+2026-11-24T12:29:41.6269430Z /__w/_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:29:41.6277084Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/__w/mpv-winbuild/mpv-winbuild/.git/worktrees/*.path \/__w\/_temp\/git\-credentials\-b35a9e10\-4058\-4fba\-b62e\-15768a0b6b54\.config
+2026-11-24T12:29:41.6311380Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-24T12:29:41.6337767Z /github/runner_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:29:41.6343366Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b35a9e10\-4058\-4fba\-b62e\-15768a0b6b54\.config
+2026-11-24T12:29:41.6380800Z [command]/usr/sbin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-24T12:29:41.6406716Z /github/runner_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config
+2026-11-24T12:29:41.6412599Z [command]/usr/sbin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b35a9e10\-4058\-4fba\-b62e\-15768a0b6b54\.config
+2026-11-24T12:29:41.6478760Z [command]/usr/sbin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-24T12:29:41.6811611Z Removing credentials config '/__w/_temp/git-credentials-b35a9e10-4058-4fba-b62e-15768a0b6b54.config'
+2026-11-24T12:29:41.6989318Z Stop and remove container: ffb1724e68d74890bf7a11f5c3df0763_ghcrioarchlinuxarchlinuxbasedevel_adf638
+2026-11-24T12:29:41.6992241Z ##[command]/usr/bin/docker rm --force 4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3
+2026-11-24T12:29:46.2933863Z 4ae728e9529c394d5adef724a70393a5cbbea5ac0d379c96c049584785c3f2e3
+2026-11-24T12:29:46.2970306Z Remove container network: github_network_78d91943d4c4409a964372c9dba30eb2
+2026-11-24T12:29:46.2972961Z ##[command]/usr/bin/docker network rm github_network_78d91943d4c4409a964372c9dba30eb2
+2026-11-24T12:29:46.3587822Z github_network_78d91943d4c4409a964372c9dba30eb2
+2026-11-24T12:29:46.3662926Z Cleaning up orphan processes
